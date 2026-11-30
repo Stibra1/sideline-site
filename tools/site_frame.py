@@ -7,6 +7,7 @@ from __future__ import annotations
 
 SPONS = "https://spons.sideline.no"
 MATCHDAY = "https://matchday.sideline.no"
+MATCHDAY_PAGE = {"nb": "/matchday/", "en": "/en/matchday/"}  # the info page (tools/make_matchday.py)
 YEAR = 2026
 COMPANY = "Braastad Software &amp; App Utvikling"
 ORG_NO = "938 698 503"
@@ -69,7 +70,7 @@ def nav_items(lang: str) -> list[tuple[str, str]]:
     t = T[lang]
     return [
         (t["spons"], t["nav_spons"]),
-        (MATCHDAY, "Matchday"),
+        (MATCHDAY_PAGE[lang], "Matchday"),
         (f"{t['home']}#apper", t["nav_apps"]),
         (f"{t['home']}#om", t["nav_about"]),
         ("/support/" if lang == "nb" else "/support/en/", t["nav_support"]),
@@ -116,7 +117,7 @@ def footer(lang: str, here: str, there: str) -> str:
     spons = [(t["spons_how"], t["how"]), (t["spons_price"], t["pricing"]), (t["spons_join"], t["have_code"])]
     if t["spons_vipps"]:
         spons.append((t["spons_vipps"], t["vipps"]))
-    apps = [(MATCHDAY, "Sideline Matchday")] + [(app_store(a, lang), f"Sideline: {a.capitalize()}") for a in ("insights", "football", "handball", "basketball", "playbook")]
+    apps = [(MATCHDAY_PAGE[lang], "Sideline Matchday")] + [(app_store(a, lang), f"Sideline: {a.capitalize()}") for a in ("insights", "football", "handball", "basketball", "playbook")]
     support = "/support/" if lang == "nb" else "/support/en/"
     privacy = "/privacy/" if lang == "nb" else "/privacy/en/"
     company = [(support, t["support"]), (privacy, t["privacy"]), ("mailto:support@sideline.no", t["contact"])]
