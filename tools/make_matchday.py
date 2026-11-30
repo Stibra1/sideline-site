@@ -32,7 +32,7 @@ C = {
         "rows": [
             ("lineup", "Laguttak og bytter",
              "Dra spillerne inn på banen og ut på benken. Lag egen oppstilling for andre omgang, og se spilletiden for hver spiller før kampen.",
-             "Startoppstillingen i Matchday på mobil: banen med spillerne og tre innbyttere under"),
+             "Lagoppstillingen i Matchday på mobil: Fjordvik G14 mot Bergly i 4-3-3 med draktnummer og navn, og tre innbyttere under"),
             ("defend", "Taktikk steg for steg",
              "Tegn løp og pasninger, ett steg om gangen, for når laget angriper og når dere forsvarer dere. Trykk på avspilling, så ser spillerne hvordan ideen henger sammen.",
              "«Når vi forsvarer oss» i Matchday på mobil, steg 2 av 5: løp tegnet inn på banen"),
@@ -41,7 +41,7 @@ C = {
              "Offensive cornere i Matchday på PC: spillerne rundt feltet og ballen ved første stolpe"),
             ("pdf", "Del med spillerne",
              "Last ned en ryddig PDF med laguttak, instruksjoner og hovedbudskap, eller send en lenke som åpnes rett i nettleseren. Spillerne trenger ingen konto.",
-             "PDF-en fra Matchday med instruksjoner, hovedbudskap og startoppstillingen, og den delte lenken slik spillerne ser den på mobil"),
+             "PDF-en fra Matchday med instruksjoner, hovedbudskap og startoppstillingen"),
             ("stats", "Etter kampen",
              "Før inn resultatet og en kommentar. Statistikken viser kamper, mål og spilletid per spiller gjennom sesongen, så du ser at alle får spille.",
              "Statistikk i Matchday på PC og mobil: kamper, resultater og spilletid per spiller for sesongen"),
@@ -82,7 +82,7 @@ C = {
         "rows": [
             ("lineup", "Line-up and substitutions",
              "Drag players onto the pitch and onto the bench. Make a separate line-up for the second half, and see each player's playing time before the match.",
-             "The starting line-up in Matchday on a phone: the pitch with the players and three substitutes below"),
+             "The team line-up in Matchday on a phone: Fjordvik G14 against Bergly in a 4-3-3 with shirt numbers and names, and three substitutes below"),
             ("defend", "Tactics step by step",
              "Draw runs and passes one step at a time, for when the team attacks and when you defend. Press play and the players see how the idea fits together.",
              "«When we defend» in Matchday on a phone, step 2 of 5: runs drawn on the pitch"),
@@ -91,7 +91,7 @@ C = {
              "Attacking corners in Matchday on a computer: the players around the box and the ball at the near post"),
             ("pdf", "Share with the players",
              "Download a clean PDF with the line-up, instructions and key messages, or send a link that opens straight in the browser. Players need no account.",
-             "The PDF from Matchday with instructions, key messages and the starting line-up, and the shared link as players see it on a phone"),
+             "The PDF from Matchday with instructions, key messages and the starting line-up"),
             ("stats", "After the match",
              "Enter the result and a comment. The stats show matches, goals and playing time per player through the season, so you can see that everyone plays.",
              "Stats in Matchday on a computer and a phone: matches, results and playing time per player for the season"),
@@ -124,10 +124,10 @@ C = {
 # fictional players), resized into assets/img/md/. PC shots are 2880x1800, phone shots 1170x2532.
 # Each row: the main picture, and for some a phone laid over a PC shot.
 VISUALS = {
-    "lineup": ("phone", "mob-laguttak", None),
+    "lineup": ("phone", "mob-delt-lenke", None),  # the line-up with shirts, names and the bench (Stian)
     "defend": ("phone", "mob-forsvar", None),
     "corners": ("pc", "pc-cornere", None),
-    "pdf": ("pc", "pc-pdf", "mob-delt-lenke"),
+    "pdf": ("pc", "pc-pdf", None),
     "stats": ("pc", "pc-statistikk", "mob-statistikk"),
 }
 EN = {"pc-kampplan-angrep", "pc-pdf", "mob-laguttak", "mob-delt-lenke"}  # also taken in English
