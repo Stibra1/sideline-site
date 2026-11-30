@@ -214,7 +214,7 @@ def page(lang: str) -> str:
 <div id="apper" class="mdapps">
 <h2 class="mdprice__title">{c['apps_title']}</h2>
 <p>{c['apps_text']}</p>
-<p class="mdapps__badges"><span class="mdapps__badge"><img src="/assets/badges/app-store-{b}.svg" width="150" height="50" alt="{c['store_alt']}: {c['soon'].lower()}"></span><span class="mdapps__badge"><img src="/assets/badges/google-play-{b}.png" width="168" height="65" alt="{c['gp_alt']}: {c['soon'].lower()}"></span><span class="mdapps__soon">{c['soon']}</span></p>
+<p class="mdapps__badges"><span class="mdapps__badge"><img src="/assets/badges/app-store-{b}.svg" width="150" height="50" alt="{c['store_alt']}: {c['soon'].lower()}"></span><span class="mdapps__badge mdapps__badge--gp"><img src="/assets/badges/google-play-{b}.png" width="168" height="65" alt="{c['gp_alt']}: {c['soon'].lower()}"></span><span class="mdapps__soon">{c['soon']}</span></p>
 </div>
 </section>
 <section class="mdfaq" aria-labelledby="faq-title">

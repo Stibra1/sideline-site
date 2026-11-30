@@ -254,7 +254,9 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .matchday__points li { position: relative; padding-left: 22px; }
 .matchday__points li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: #2e8b57; }
 .matchday__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 0; }
-.matchday__badges img { height: 40px !important; width: auto !important; }
+/* The Google Play artwork has a transparent border; at the same visible height as Apple's it needs ~50px and a negative margin (as in the Spons block). */
+.badges.matchday__badges img { height: 40px !important; width: auto !important; margin: 0; }
+.badges.matchday__badges .gp img { height: 50px !important; margin: -5px -4px; }
 .matchday__soon { font-size: 13px; font-weight: 700; color: var(--color-muted); }
 .matchday__note { margin: 12px 0 0; color: var(--color-muted); font-size: 14px; }
 @media (min-width: 900px) { .matchday { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; padding: 40px; } }
@@ -300,6 +302,7 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdprice p:not(.mdprice__big), .mdapps p { color: var(--color-text-body); margin: 0 0 18px; }
 .mdapps__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 !important; }
 .mdapps__badge img { display: block; height: 40px !important; width: auto !important; opacity: .55; }
+.mdapps__badge--gp img { height: 50px !important; margin: -5px -4px; }
 .mdapps__soon { font-size: 13px; font-weight: 700; color: var(--color-muted); }
 @media (min-width: 760px) { .mdbuy { grid-template-columns: 1fr 1fr; } }
 
