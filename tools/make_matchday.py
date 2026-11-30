@@ -31,8 +31,8 @@ C = {
         "how_lead": "Alt treneren trenger rundt en kamp, på ett sted. Bildene er fra demoen, som du kan prøve uten konto.",
         "rows": [
             ("build", "Bygg taktikken på PC",
-             "Taktikktavla på nett gir deg hele banen og alle verktøyene: dra spillerne på plass, tegn løp, pasninger og skudd, og bygg angrep, forsvar og dødballer steg for steg. Når planen er klar, deler du lagoppstillingen og kampplanen med spillerne via en lenke eller rett i appen.",
-             "Taktikktavla i Matchday på PC: banen med spillerne, løp og pasninger tegnet inn, og stegene i angrepet"),
+             "Taktikktavla på nett gir deg hele banen og alle verktøyene: velg formasjon, dra spillerne på plass, tegn løp, pasninger og skudd, skriv på tavla, og bygg angrep, forsvar og dødballer steg for steg. Når planen er klar, deler du lagoppstillingen og kampplanen med spillerne via en lenke eller rett i appen.",
+             "Taktikktavla i Matchday på PC: verktøy for spillere, linjer, tekst og formasjoner til venstre, banen med løp og pasninger tegnet inn, og en valgt spiller med farge og størrelse"),
             ("lineup", "Laguttak og bytter",
              "Dra spillerne inn på banen og ut på benken. Lag egen oppstilling for andre omgang, og se spilletiden for hver spiller før kampen.",
              "Lagoppstillingen i Matchday på mobil: Fjordvik G14 mot Bergly i 4-3-3 med draktnummer og navn, og tre innbyttere under"),
@@ -84,8 +84,8 @@ C = {
         "how_lead": "Everything a coach needs around a match, in one place. The pictures are from the demo, which you can try without an account.",
         "rows": [
             ("build", "Build the tactics on a computer",
-             "The tactics board on the web gives you the whole pitch and every tool: drag players into place, draw runs, passes and shots, and build the attack, the defence and set pieces step by step. When the plan is ready, share the line-up and the match plan with the players by link or straight in the app.",
-             "The tactics board in Matchday on a computer: the pitch with the players, runs and passes drawn in, and the steps of the attack"),
+             "The tactics board on the web gives you the whole pitch and every tool: pick a formation, drag players into place, draw runs, passes and shots, write on the board, and build the attack, the defence and set pieces step by step. When the plan is ready, share the line-up and the match plan with the players by link or straight in the app.",
+             "The tactics board in Matchday on a computer: tools for players, lines, text and formations on the left, the pitch with runs and passes drawn in, and a selected player with colour and size"),
             ("lineup", "Line-up and substitutions",
              "Drag players onto the pitch and onto the bench. Make a separate line-up for the second half, and see each player's playing time before the match.",
              "The team line-up in Matchday on a phone: Fjordvik G14 against Bergly in a 4-3-3 with shirt numbers and names, and three substitutes below"),
@@ -130,14 +130,14 @@ C = {
 # fictional players), resized into assets/img/md/. PC shots are 2880x1800, phone shots 1170x2532.
 # Each row: the main picture, and for some a phone laid over a PC shot.
 VISUALS = {
-    "build": ("pc", "pc-kampplan-angrep", None),  # until Matchday's shot of the board with its tools arrives
+    "build": ("pc", "pc-taktikk-verktoy", None),  # the board with its tools open
     "lineup": ("phone", "mob-delt-lenke", None),  # the line-up with shirts, names and the bench (Stian)
     "defend": ("phone", "mob-forsvar", None),
     "corners": ("pc", "pc-cornere", None),
     "pdf": ("pc", "pc-pdf", None),
     "stats": ("pc", "pc-statistikk", "mob-statistikk"),
 }
-EN = {"pc-kampplan-angrep", "pc-pdf", "mob-laguttak", "mob-delt-lenke"}  # also taken in English
+EN = {"pc-taktikk-verktoy", "pc-kampplan-angrep", "pc-pdf", "mob-laguttak", "mob-delt-lenke"}  # also taken in English
 
 
 def stem(name: str, lang: str) -> str:
