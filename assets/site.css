@@ -323,3 +323,9 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdphone--float { position: absolute; right: 0; bottom: 0; width: 30%; min-width: 120px; padding: 5px; border-radius: 26px; }
 .mdphone--float img { border-radius: 21px; }
 @media (min-width: 900px) { .mdrow--narrow .mdrow__visual .mdphone { width: 300px; } }
+
+/* The tactics board: full width, text above. */
+.mdrow.mdrow--wide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.mdrow--wide .mdrow__text { order: -1; }
+.mdrow--wide .mdrow__text p { max-width: 46rem; }
+.mdrow--wide .mdbrowser__bar { padding: 11px 14px; }
