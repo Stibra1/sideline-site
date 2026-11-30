@@ -268,15 +268,12 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdhero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .mdhero__note { margin: 14px 0 0; color: var(--color-muted); font-size: 14px; }
 .mdhero__visual { margin: 0; justify-self: center; width: min(100%, 380px); }
-.mdhero__visual img, .mdrow__anim { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 26px 50px -28px rgb(0 0 0 / 60%); }
+.mdhero__visual img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 26px 50px -28px rgb(0 0 0 / 60%); }
 @media (min-width: 900px) { .mdhero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; padding-top: 64px; } }
 
 .mdrows { display: grid; gap: 56px; margin-top: 8px; }
 .mdrow { display: grid; gap: 24px; align-items: center; }
 .mdrow__visual { margin: 0; display: grid; justify-items: center; }
-.mdrow__shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--color-line); box-shadow: 0 22px 44px -28px rgb(0 0 0 / 50%); }
-.mdrow__phone { display: block; width: min(100%, 300px); height: auto; border-radius: 28px; border: 8px solid #16181d; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 55%); }
-.mdrow__anim { width: min(100%, 340px); }
 .mdrow__text h3 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 28px); line-height: 1.15; }
 .mdrow__text p { margin: 0; max-width: 32rem; color: var(--color-text-body); font-size: 17px; }
 @media (min-width: 900px) {
@@ -311,6 +308,18 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdfaq summary { cursor: pointer; font-weight: 700; font-size: 17px; }
 .mdfaq details p { margin: 10px 0 0; max-width: 40rem; color: var(--color-text-body); }
 .mdfaq__mail { margin: 18px 0 0; color: var(--color-muted); }
-.mdrow__visual picture { display: block; width: 100%; }
-.mdrow--narrow .mdrow__visual picture { width: min(100%, 300px); }
-.mdrow--narrow .mdrow__phone { width: 100%; }
+
+/* Matchday's own screenshots: PC shots in a plain browser frame, phone shots in a phone frame. */
+.mdbrowser { width: 100%; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--color-line); box-shadow: 0 28px 56px -30px rgb(0 0 0 / 55%); }
+.mdbrowser__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #eceef1; border-bottom: 1px solid #dfe2e7; }
+.mdbrowser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9cdd4; }
+.mdbrowser__bar span { margin-left: 10px; padding: 2px 12px; border-radius: 6px; background: #fff; color: #5b6270; font-size: 12px; font-weight: 600; }
+.mdbrowser picture, .mdphone picture { display: block; }
+.mdbrowser img, .mdphone img { display: block; width: 100%; height: auto; }
+.mdphone { width: min(100%, 290px); padding: 7px; border-radius: 40px; background: #111317; box-shadow: 0 28px 56px -28px rgb(0 0 0 / 60%), inset 0 0 0 1px #2a2d33; }
+.mdphone img { border-radius: 33px; }
+.mdcombo { position: relative; width: 100%; padding-bottom: 36px; }
+.mdcombo .mdbrowser { width: 92%; }
+.mdphone--float { position: absolute; right: 0; bottom: 0; width: 30%; min-width: 120px; padding: 5px; border-radius: 26px; }
+.mdphone--float img { border-radius: 21px; }
+@media (min-width: 900px) { .mdrow--narrow .mdrow__visual .mdphone { width: 300px; } }

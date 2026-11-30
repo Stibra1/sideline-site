@@ -3,9 +3,9 @@
 
     python3 tools/make_matchday.py
 
-Stian, 30 Nov 2026: a larger page about Matchday with pictures, animations and text. The two
-animations are the demo's own moves (tools/make_matchday_anim.py); the pictures are crops of the
-demo (Fjordvik, fictional players) from Stibra1/matchday docs/screenshots/2026-11-29. The store
+Stian, 30 Nov 2026: a larger page about Matchday with pictures, animations and text. The hero
+animation is the demo's own attacking move (tools/make_matchday_anim.py); the pictures are Matchday's
+marketing screenshots (Stibra1/matchday docs/marketing/2026-11). The store
 badges say «coming soon» until the apps are out; they are not links.
 """
 
@@ -32,19 +32,19 @@ C = {
         "rows": [
             ("lineup", "Laguttak og bytter",
              "Dra spillerne inn på banen og ut på benken. Lag egen oppstilling for andre omgang, og se spilletiden for hver spiller før kampen.",
-             "Startoppstilling i Matchday på mobil: banen med spillerne og tre innbyttere"),
+             "Startoppstillingen i Matchday på mobil: banen med spillerne og tre innbyttere under"),
             ("defend", "Taktikk steg for steg",
              "Tegn løp og pasninger, ett steg om gangen, for når laget angriper og når dere forsvarer dere. Trykk på avspilling, så ser spillerne hvordan ideen henger sammen.",
-             "Animert forsvar fra Matchday-demoen: kompakt lag, press på ballfører, alle skyver over og pressfelle mot linja"),
+             "«Når vi forsvarer oss» i Matchday på mobil, steg 2 av 5: løp tegnet inn på banen"),
             ("corners", "Dødballer",
              "Offensive og defensive cornere med hvem som står hvor. Legg korte instruksjoner på hver side, så vet alle hva de skal gjøre.",
-             "Offensiv corner i Matchday: spillerne rundt feltet og ballen ved første stolpe"),
+             "Offensive cornere i Matchday på PC: spillerne rundt feltet og ballen ved første stolpe"),
             ("pdf", "Del med spillerne",
              "Last ned en ryddig PDF med laguttak, instruksjoner og hovedbudskap, eller send en lenke som åpnes rett i nettleseren. Spillerne trenger ingen konto.",
-             "PDF-en fra Matchday: instruksjoner, hovedbudskap og startoppstillingen 4-3-3"),
+             "PDF-en fra Matchday med instruksjoner, hovedbudskap og startoppstillingen, og den delte lenken slik spillerne ser den på mobil"),
             ("stats", "Etter kampen",
              "Før inn resultatet og en kommentar. Statistikken viser kamper, mål og spilletid per spiller gjennom sesongen, så du ser at alle får spille.",
-             "Statistikk i Matchday: kamper, resultater og spilletid per spiller for sesongen"),
+             "Statistikk i Matchday på PC og mobil: kamper, resultater og spilletid per spiller for sesongen"),
         ],
         "facts": [
             ("Laget for barnefotball", "En spiller er et fornavn, et draktnummer og posisjoner. Ingen fødselsdato, telefon eller e-post."),
@@ -82,19 +82,19 @@ C = {
         "rows": [
             ("lineup", "Line-up and substitutions",
              "Drag players onto the pitch and onto the bench. Make a separate line-up for the second half, and see each player's playing time before the match.",
-             "Starting line-up in Matchday on a phone: the pitch with the players and three substitutes"),
+             "The starting line-up in Matchday on a phone: the pitch with the players and three substitutes below"),
             ("defend", "Tactics step by step",
              "Draw runs and passes one step at a time, for when the team attacks and when you defend. Press play and the players see how the idea fits together.",
-             "An animated defence from the Matchday demo: compact team, press the ball, everyone slides across and the trap on the touchline"),
+             "«When we defend» in Matchday on a phone, step 2 of 5: runs drawn on the pitch"),
             ("corners", "Set pieces",
              "Attacking and defending corners with who stands where. Add short instructions to each page so everyone knows their job.",
-             "An attacking corner in Matchday: the players around the box and the ball at the near post"),
+             "Attacking corners in Matchday on a computer: the players around the box and the ball at the near post"),
             ("pdf", "Share with the players",
              "Download a clean PDF with the line-up, instructions and key messages, or send a link that opens straight in the browser. Players need no account.",
-             "The PDF from Matchday: instructions, key messages and the 4-3-3 starting line-up"),
+             "The PDF from Matchday with instructions, key messages and the starting line-up, and the shared link as players see it on a phone"),
             ("stats", "After the match",
              "Enter the result and a comment. The stats show matches, goals and playing time per player through the season, so you can see that everyone plays.",
-             "Stats in Matchday: matches, results and playing time per player for the season"),
+             "Stats in Matchday on a computer and a phone: matches, results and playing time per player for the season"),
         ],
         "facts": [
             ("Made for youth football", "A player is a first name, a shirt number and positions. No date of birth, phone or email."),
@@ -120,24 +120,44 @@ C = {
     },
 }
 
-# Picture sources: (file stem, widths in the srcset, intrinsic width, height of the largest).
-PICS = {
-    "lineup": ([(560, 560)], 560, 926),
-    "corners": ([(800, 800), (1200, 915)], 915, 725),
-    "pdf": ([(800, 800), (1200, 1068)], 1068, 733),
-    "stats": ([(800, 800), (1200, 1200)], 1200, 663),
+# Pictures: Matchday's own marketing screenshots (Stibra1/matchday docs/marketing/2026-11, Fjordvik demo,
+# fictional players), resized into assets/img/md/. PC shots are 2880x1800, phone shots 1170x2532.
+# Each row: the main picture, and for some a phone laid over a PC shot.
+VISUALS = {
+    "lineup": ("phone", "mob-laguttak", None),
+    "defend": ("phone", "mob-forsvar", None),
+    "corners": ("pc", "pc-cornere", None),
+    "pdf": ("pc", "pc-pdf", "mob-delt-lenke"),
+    "stats": ("pc", "pc-statistikk", "mob-statistikk"),
 }
+EN = {"pc-kampplan-angrep", "pc-pdf", "mob-laguttak", "mob-delt-lenke"}  # also taken in English
+
+
+def stem(name: str, lang: str) -> str:
+    return f"{name}-en" if lang == "en" and name in EN else name
+
+
+def pc(name: str, alt: str, lang: str) -> str:
+    n = stem(name, lang)
+    return (f'<div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div>'
+            f'<picture><source type="image/webp" srcset="/assets/img/md/{n}-900.webp 900w, /assets/img/md/{n}-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw">'
+            f'<img src="/assets/img/md/{n}-1600.jpg" width="1600" height="1000" alt="{alt}" loading="lazy"></picture></div>')
+
+
+def phone(name: str, alt: str, lang: str, extra: str = "") -> str:
+    n = stem(name, lang)
+    return (f'<div class="mdphone{extra}"><picture><source type="image/webp" srcset="/assets/img/md/{n}-400.webp 400w, /assets/img/md/{n}-700.webp 700w" sizes="300px">'
+            f'<img src="/assets/img/md/{n}-700.jpg" width="700" height="1515" alt="{alt}" loading="lazy"></picture></div>')
 
 
 def visual(key: str, alt: str, lang: str) -> str:
-    if key == "defend":
-        return f'<img class="mdrow__anim" src="/assets/img/matchday-defend-{lang}.svg" width="728" height="1182" alt="{alt}" loading="lazy">'
-    files, w, h = PICS[key]
-    webp = ", ".join(f"/assets/img/matchday-{key}-{name}.webp {real}w" for name, real in files)
-    largest = files[-1][0]
-    cls = "mdrow__phone" if key == "lineup" else "mdrow__shot"
-    return (f'<picture><source type="image/webp" srcset="{webp}" sizes="(min-width: 900px) 560px, 100vw">'
-            f'<img class="{cls}" src="/assets/img/matchday-{key}-{largest}.jpg" width="{w}" height="{h}" alt="{alt}" loading="lazy"></picture>')
+    kind, main, over = VISUALS[key]
+    if kind == "phone":
+        return phone(main, alt, lang)
+    shot = pc(main, alt, lang)
+    if not over:
+        return shot
+    return f'<div class="mdcombo">{shot}{phone(over, "", lang, " mdphone--float")}</div>'
 
 
 def head(lang: str, c: dict) -> str:
