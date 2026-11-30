@@ -30,11 +30,14 @@ C = {
         "how_title": "Fra laguttak til statistikk",
         "how_lead": "Alt treneren trenger rundt en kamp, på ett sted. Bildene er fra demoen, som du kan prøve uten konto.",
         "rows": [
+            ("build", "Bygg taktikken på PC",
+             "Taktikktavla på nett gir deg hele banen og alle verktøyene: dra spillerne på plass, tegn løp, pasninger og skudd, og bygg angrep, forsvar og dødballer steg for steg. Når planen er klar, deler du lagoppstillingen og kampplanen med spillerne via en lenke eller rett i appen.",
+             "Taktikktavla i Matchday på PC: banen med spillerne, løp og pasninger tegnet inn, og stegene i angrepet"),
             ("lineup", "Laguttak og bytter",
              "Dra spillerne inn på banen og ut på benken. Lag egen oppstilling for andre omgang, og se spilletiden for hver spiller før kampen.",
              "Lagoppstillingen i Matchday på mobil: Fjordvik G14 mot Bergly i 4-3-3 med draktnummer og navn, og tre innbyttere under"),
-            ("defend", "Taktikk steg for steg",
-             "Tegn løp og pasninger, ett steg om gangen, for når laget angriper og når dere forsvarer dere. Trykk på avspilling, så ser spillerne hvordan ideen henger sammen.",
+            ("defend", "Steg for steg på mobilen",
+             "Planen følger med på mobilen. Trykk på avspilling, så går angrepet eller forsvaret steg for steg, og alle ser hvordan ideen henger sammen.",
              "«Når vi forsvarer oss» i Matchday på mobil, steg 2 av 5: løp tegnet inn på banen"),
             ("corners", "Dødballer",
              "Offensive og defensive cornere med hvem som står hvor. Legg korte instruksjoner på hver side, så vet alle hva de skal gjøre.",
@@ -80,11 +83,14 @@ C = {
         "how_title": "From line-up to stats",
         "how_lead": "Everything a coach needs around a match, in one place. The pictures are from the demo, which you can try without an account.",
         "rows": [
+            ("build", "Build the tactics on a computer",
+             "The tactics board on the web gives you the whole pitch and every tool: drag players into place, draw runs, passes and shots, and build the attack, the defence and set pieces step by step. When the plan is ready, share the line-up and the match plan with the players by link or straight in the app.",
+             "The tactics board in Matchday on a computer: the pitch with the players, runs and passes drawn in, and the steps of the attack"),
             ("lineup", "Line-up and substitutions",
              "Drag players onto the pitch and onto the bench. Make a separate line-up for the second half, and see each player's playing time before the match.",
              "The team line-up in Matchday on a phone: Fjordvik G14 against Bergly in a 4-3-3 with shirt numbers and names, and three substitutes below"),
-            ("defend", "Tactics step by step",
-             "Draw runs and passes one step at a time, for when the team attacks and when you defend. Press play and the players see how the idea fits together.",
+            ("defend", "Step by step on the phone",
+             "The plan comes along on the phone. Press play and the attack or the defence runs step by step, so everyone sees how the idea fits together.",
              "«When we defend» in Matchday on a phone, step 2 of 5: runs drawn on the pitch"),
             ("corners", "Set pieces",
              "Attacking and defending corners with who stands where. Add short instructions to each page so everyone knows their job.",
@@ -124,6 +130,7 @@ C = {
 # fictional players), resized into assets/img/md/. PC shots are 2880x1800, phone shots 1170x2532.
 # Each row: the main picture, and for some a phone laid over a PC shot.
 VISUALS = {
+    "build": ("pc", "pc-kampplan-angrep", None),  # until Matchday's shot of the board with its tools arrives
     "lineup": ("phone", "mob-delt-lenke", None),  # the line-up with shirts, names and the bench (Stian)
     "defend": ("phone", "mob-forsvar", None),
     "corners": ("pc", "pc-cornere", None),
@@ -196,7 +203,8 @@ def page(lang: str) -> str:
     c, t = C[lang], T[lang]
     here, there = MATCHDAY_PAGE[lang], MATCHDAY_PAGE[t["other"]]
     narrow = {"lineup", "defend"}  # tall pictures: two equal columns, the picture against the text
-    rows = "".join(f"""<article class="mdrow{' mdrow--flip' if i % 2 else ''}{' mdrow--narrow' if key in narrow else ''}">
+    # The tactics board first and full width (Stian: show the builder as step 1), then alternating rows.
+    rows = "".join(f"""<article class="mdrow{' mdrow--flip' if i % 2 else ''}{' mdrow--narrow' if key in narrow else ''}{' mdrow--wide' if key == 'build' else ''}">
 <figure class="mdrow__visual">{visual(key, alt, lang)}</figure>
 <div class="mdrow__text"><h3>{title}</h3><p>{text}</p></div>
 </article>""" for i, (key, title, text, alt) in enumerate(c["rows"]))
