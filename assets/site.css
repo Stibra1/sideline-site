@@ -243,3 +243,71 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 /* The older style.css styles every footer nav as a row; the new footer has its own layout. */
 .sitefoot nav.sitefoot__col { display: block; margin: 0; }
 .sitefoot nav.langs { display: flex; margin: 0; }
+
+/* Matchday: its own band after Spons, quieter than Spons (ghost button, smaller title), louder than the store apps. */
+.matchday { display: grid; gap: 28px; align-items: center; padding: 28px; border: 1px solid var(--color-line); border-radius: 28px; background: var(--color-card); }
+.matchday__shot { margin: 0; justify-self: center; width: min(100%, 360px); }
+.matchday__shot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 55%); }
+.matchday .section-title { font-size: clamp(24px, 3.6vw, 32px); }
+.matchday .section-lead { font-size: 16px; margin-bottom: 18px; }
+.matchday__points { display: grid; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--color-text-body); }
+.matchday__points li { position: relative; padding-left: 22px; }
+.matchday__points li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: #2e8b57; }
+.matchday__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 0; }
+.matchday__badges img { height: 40px !important; width: auto !important; }
+.matchday__soon { font-size: 13px; font-weight: 700; color: var(--color-muted); }
+.matchday__note { margin: 12px 0 0; color: var(--color-muted); font-size: 14px; }
+@media (min-width: 900px) { .matchday { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; padding: 40px; } }
+
+/* Matchday info page (/matchday/). Same tokens as the rest; the pitch animations carry the colour. */
+.mdhero { display: grid; gap: 32px; align-items: center; width: 100%; max-width: 1080px; margin: 0 auto; padding: 48px 20px 8px; }
+.mdhero__title { margin: 0 0 16px; font-family: var(--font-display); font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height: 1.02; letter-spacing: .005em; text-transform: uppercase; }
+.mdhero__lead { margin: 0 0 24px; max-width: 36rem; color: var(--color-text-body); font-size: 18px; }
+.mdhero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.mdhero__note { margin: 14px 0 0; color: var(--color-muted); font-size: 14px; }
+.mdhero__visual { margin: 0; justify-self: center; width: min(100%, 380px); }
+.mdhero__visual img, .mdrow__anim { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 26px 50px -28px rgb(0 0 0 / 60%); }
+@media (min-width: 900px) { .mdhero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; padding-top: 64px; } }
+
+.mdrows { display: grid; gap: 56px; margin-top: 8px; }
+.mdrow { display: grid; gap: 24px; align-items: center; }
+.mdrow__visual { margin: 0; display: grid; justify-items: center; }
+.mdrow__shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--color-line); box-shadow: 0 22px 44px -28px rgb(0 0 0 / 50%); }
+.mdrow__phone { display: block; width: min(100%, 300px); height: auto; border-radius: 28px; border: 8px solid #16181d; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 55%); }
+.mdrow__anim { width: min(100%, 340px); }
+.mdrow__text h3 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 28px); line-height: 1.15; }
+.mdrow__text p { margin: 0; max-width: 32rem; color: var(--color-text-body); font-size: 17px; }
+@media (min-width: 900px) {
+  .mdrow { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 56px; }
+  .mdrow--flip .mdrow__visual { order: 2; }
+  .mdrow--flip { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  .mdrow--narrow, .mdrow--narrow.mdrow--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .mdrow--narrow .mdrow__visual { justify-items: end; }
+  .mdrow--narrow.mdrow--flip .mdrow__visual { justify-items: start; }
+}
+
+.mdfacts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.mdfacts li { padding: 22px; border: 1px solid var(--color-line); border-radius: 20px; background: var(--color-card); }
+.mdfacts h3 { margin: 0 0 6px; font-size: 18px; }
+.mdfacts p { margin: 0; color: var(--color-text-body); }
+@media (min-width: 760px) { .mdfacts { grid-template-columns: repeat(3, 1fr); } }
+
+.mdbuy { display: grid; gap: 16px; }
+.mdprice, .mdapps { padding: 28px; border: 1px solid var(--color-line); border-radius: 24px; background: var(--color-card); }
+.mdprice__title { margin: 0 0 8px; font-size: 20px; }
+.mdprice__big { margin: 0 0 8px; font-family: var(--font-display); font-size: 48px; font-weight: 600; line-height: 1; }
+.mdprice__big span { font-family: var(--font-family); font-size: 18px; font-weight: 500; color: var(--color-muted); }
+.mdprice p:not(.mdprice__big), .mdapps p { color: var(--color-text-body); margin: 0 0 18px; }
+.mdapps__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 !important; }
+.mdapps__badge img { display: block; height: 40px !important; width: auto !important; opacity: .55; }
+.mdapps__soon { font-size: 13px; font-weight: 700; color: var(--color-muted); }
+@media (min-width: 760px) { .mdbuy { grid-template-columns: 1fr 1fr; } }
+
+.mdfaq details { border-top: 1px solid var(--color-line); padding: 16px 0; }
+.mdfaq details:last-of-type { border-bottom: 1px solid var(--color-line); }
+.mdfaq summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+.mdfaq details p { margin: 10px 0 0; max-width: 40rem; color: var(--color-text-body); }
+.mdfaq__mail { margin: 18px 0 0; color: var(--color-muted); }
+.mdrow__visual picture { display: block; width: 100%; }
+.mdrow--narrow .mdrow__visual picture { width: min(100%, 300px); }
+.mdrow--narrow .mdrow__phone { width: 100%; }
