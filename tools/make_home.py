@@ -4,14 +4,15 @@
     python3 tools/make_home.py
 
 The head (meta, structured data) comes from tools/home_head_{nb,en}.html; the frame from site_frame.py.
-Spons first (the main offering, everything links to spons.sideline.no), then the other Sideline apps.
+Spons first (the main offering, everything links to spons.sideline.no), then Matchday (a smaller band of its
+own, Stian 30 Nov 2026: more visible than the store apps, never above Spons), then the other Sideline apps.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from site_frame import (ADDRESS, COMPANY, FONT_PRELOAD, GOOGLE_PLAY_SPONS, ORG_NO, T, app_store, footer,
+from site_frame import (ADDRESS, COMPANY, FONT_PRELOAD, GOOGLE_PLAY_SPONS, MATCHDAY, ORG_NO, T, app_store, footer,
                         header, modern_head)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,12 @@ C = {
         "vipps_title": "Betal med Vipps – rett til lagkassa",
         "vipps_text": "Sideline Spons er godkjent Vipps-partner. Supporterne trykker «Betal» i appen og betaler med Vipps rett til lagets Vipps boks. Sideline rører aldri pengene.",
         "vipps_more": "Les om Spons og Vipps",
+        "m_kicker": "Sideline Matchday",
+        "m_title": "Kampplanen klar før oppmøte",
+        "m_lead": "Ny fra Sideline: kampplaner for fotballtreneren. Legg laguttaket, byttene og hvordan laget angriper og forsvarer, steg for steg. Spillerne får en ryddig PDF.",
+        "m_points": ["Startoppstilling og bytter for hver omgang", "Angrep, forsvar og dødballer på tavla", "PDF til spillerne, delingslenke til trenerteamet", "Resultat, kommentarer og statistikk etter kampen"],
+        "m_cta": "Prøv Matchday", "m_note": "30 dager gratis, så 99 kr i året per trener. I nettleseren på PC, nettbrett og mobil.",
+        "m_alt": "Kampplan i Matchday: fotballbane med spillere, pasningslinje og trinnene i angrepet",
         "a_title": "Flere apper fra Sideline",
         "a_lead": "Vi lager også apper for treneren: treningsøkter, kamptavle, laguttak, bytter, spilletid og statistikk.",
         "apps": [
@@ -85,6 +92,12 @@ C = {
         "topics": [("/en/sponsor-a-goal", "Sponsor a goal"), ("/en/fundraising-without-raffles", "Fundraising without raffles"), ("/en/online-fundraising", "Online fundraising")],
         "film": None, "film_label": None,
         "vipps_title": None,
+        "m_kicker": "Sideline Matchday",
+        "m_title": "The match plan ready before kick-off",
+        "m_lead": "New from Sideline: match plans for the football coach. Set the line-up, the substitutions and how the team attacks and defends, step by step. The players get a clean PDF.",
+        "m_points": ["Starting line-up and substitutions for each half", "Attack, defence and set pieces on the board", "A PDF for the players, a share link for the coaches", "Result, comments and stats after the match"],
+        "m_cta": "Try Matchday", "m_note": "30 days free, then NOK 99 a year per coach. In the browser on computer, tablet and phone.",
+        "m_alt": "A match plan in Matchday: football pitch with players, a passing line and the steps of the attack",
         "a_title": "More apps from Sideline",
         "a_lead": "We also make apps for the coach: training sessions, match board, line-ups, substitutions, playing time and stats.",
         "apps": [
@@ -144,6 +157,7 @@ def page(lang: str) -> str:
 <div><h3>{name}</h3><p>{text}</p>
 <p class="badges"><a class="badge" href="{app_store(app, lang)}"><img src="/assets/badges/app-store-{badge}.svg" width="150" height="50" alt="{c['store_alt']}" loading="lazy"></a></p></div>
 </article>""" for app, shot, name, text, alt in c["apps"])
+    points = "".join(f"<li>{x}</li>" for x in c["m_points"])
     trust = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg><span>{v}</span></li>'
                     for k, v in zip(("pay", "company", "devices"), c["trust"]))
     about = "".join(f"<p>{p}</p>" for p in c["o_text"])
@@ -180,6 +194,17 @@ def page(lang: str) -> str:
 {vipps and '<div style="margin-top:28px">' + vipps + '</div>'}
 </div>
 {film}
+</section>
+<section id="matchday" class="matchday" aria-labelledby="matchday-title">
+<figure class="matchday__shot"><picture><source media="(max-width: 899px)" type="image/webp" srcset="/assets/img/matchday-phone-560.webp"><source media="(max-width: 899px)" srcset="/assets/img/matchday-phone-560.jpg"><source type="image/webp" srcset="/assets/img/matchday-plan-800.webp 800w, /assets/img/matchday-plan-1400.webp 1400w" sizes="600px"><img src="/assets/img/matchday-plan-800.jpg" width="1400" height="828" alt="{c['m_alt']}" loading="lazy"></picture></figure>
+<div>
+<p class="kicker">{c['m_kicker']}</p>
+<h2 id="matchday-title" class="section-title">{c['m_title']}</h2>
+<p class="section-lead">{c['m_lead']}</p>
+<ul class="matchday__points">{points}</ul>
+<p class="spons__actions"><a class="btn btn--ghost" href="{MATCHDAY}">{c['m_cta']}</a></p>
+<p class="matchday__note">{c['m_note']}</p>
+</div>
 </section>
 <section id="apper" aria-labelledby="apps-title">
 <h2 id="apps-title" class="section-title">{c['a_title']}</h2>

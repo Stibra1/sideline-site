@@ -4,7 +4,7 @@ Static site for https://sideline.no (GitHub Pages, custom domain). Plain HTML/CS
 
 | Path | Content |
 |---|---|
-| `/` · `/en/` | Front page (NB · EN): photo hero with one message and «Prøv Spons gratis», a trust strip, Sideline Spons in depth (three steps, the 45-second film on the NB page, store badges, the Vipps band in NB), the other apps (Insights, Football, Handball, Basketball, Playbook), about, a last call. Everything about Spons links to spons.sideline.no |
+| `/` · `/en/` | Front page (NB · EN): photo hero with one message and «Prøv Spons gratis», a trust strip, Sideline Spons in depth (three steps, the 45-second film on the NB page, store badges, the Vipps band in NB), Sideline Matchday in a band of its own (screenshot, four points, a ghost button to matchday.sideline.no: more visible than the store apps, never above Spons), the other apps (Insights, Football, Handball, Basketball, Playbook), about, a last call. Matchday is also in the header and first in the footer's app column. Everything about Spons links to spons.sideline.no |
 | `/support/` · `/support/en/` | Support for all Sideline apps |
 | `/privacy/` · `/privacy/en/` | Privacy policy for all Sideline apps |
 | `/handball/support/…`, `/handball/privacy/…`, `/handball/` | Redirect to the shared pages |

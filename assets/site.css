@@ -243,3 +243,16 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 /* The older style.css styles every footer nav as a row; the new footer has its own layout. */
 .sitefoot nav.sitefoot__col { display: block; margin: 0; }
 .sitefoot nav.langs { display: flex; margin: 0; }
+
+/* Matchday: its own band after Spons, quieter than Spons (ghost button, no badges), louder than the store apps. */
+.matchday { display: grid; gap: 28px; align-items: center; padding: 28px; border: 1px solid var(--color-line); border-radius: 28px; background: var(--color-card); }
+.matchday__shot { margin: 0; }
+.matchday__shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--color-line); box-shadow: 0 18px 40px -24px rgb(0 0 0 / 45%); }
+.matchday .section-title { font-size: clamp(24px, 4vw, 32px); }
+.matchday .section-lead { font-size: 16px; margin-bottom: 18px; }
+.matchday__points { display: grid; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--color-text-body); }
+.matchday__points li { position: relative; padding-left: 22px; }
+.matchday__points li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: #2e8b57; }
+.matchday__note { margin: 12px 0 0; color: var(--color-muted); font-size: 14px; }
+@media (max-width: 899px) { .matchday__shot img { max-width: 280px; margin: 0 auto; border-radius: 22px; } }
+@media (min-width: 900px) { .matchday { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; padding: 36px; } }
