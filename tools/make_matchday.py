@@ -35,16 +35,16 @@ C = {
              "Taktikktavla i Matchday på PC: verktøy for spillere, linjer, tekst og formasjoner til venstre, banen med løp og pasninger tegnet inn, og en valgt spiller med farge og størrelse"),
             ("lineup", "Laguttak og bytter",
              "Dra spillerne inn på banen og ut på benken. Lag egen oppstilling for andre omgang, og se spilletiden for hver spiller før kampen.",
-             "Lagoppstillingen i Matchday på mobil: Fjordvik G14 mot Bergly i 4-3-3 med draktnummer og navn, og tre innbyttere under"),
+             "Laguttaket i Matchday på nettbrett: banen med spillerne, og treneren som drar innbytter nummer 14 inn på topp"),
             ("defend", "Steg for steg på mobilen",
              "Planen følger med på mobilen. Trykk på avspilling, så går angrepet eller forsvaret steg for steg, og alle ser hvordan ideen henger sammen.",
-             "«Når vi forsvarer oss» i Matchday på mobil, steg 2 av 5: løp tegnet inn på banen"),
+             "Angrepet i Matchday-appen, steg 3 av 5: «Inn i halvrommet» med pasning og løp tegnet inn, og avspillingsknappen under"),
             ("corners", "Dødballer",
              "Offensive og defensive cornere med hvem som står hvor. Legg korte instruksjoner på hver side, så vet alle hva de skal gjøre.",
              "Offensive cornere i Matchday på PC: spillerne rundt feltet og ballen ved første stolpe"),
             ("pdf", "Del med spillerne",
-             "Last ned en ryddig PDF med laguttak, instruksjoner og hovedbudskap, eller send en lenke som åpnes rett i nettleseren. Spillerne trenger ingen konto.",
-             "PDF-en fra Matchday med instruksjoner, hovedbudskap og startoppstillingen"),
+             "Last ned en ryddig PDF med laguttak, instruksjoner og hovedbudskap, eller send lagoppstillingen og kampplanen som en lenke. Den åpnes rett i nettleseren eller i appen, og spillerne trenger ingen konto.",
+             "PDF-en fra Matchday med instruksjoner, hovedbudskap og startoppstillingen, og lagoppstillingen med innbyttere slik spillerne ser den i appen"),
             ("stats", "Etter kampen",
              "Før inn resultatet og en kommentar. Statistikken viser kamper, mål og spilletid per spiller gjennom sesongen, så du ser at alle får spille.",
              "Statistikk i Matchday på PC og mobil: kamper, resultater og spilletid per spiller for sesongen"),
@@ -88,16 +88,16 @@ C = {
              "The tactics board in Matchday on a computer: tools for players, lines, text and formations on the left, the pitch with runs and passes drawn in, and a selected player with colour and size"),
             ("lineup", "Line-up and substitutions",
              "Drag players onto the pitch and onto the bench. Make a separate line-up for the second half, and see each player's playing time before the match.",
-             "The team line-up in Matchday on a phone: Fjordvik G14 against Bergly in a 4-3-3 with shirt numbers and names, and three substitutes below"),
+             "The line-up in Matchday on a tablet: the pitch with the players, and the coach dragging substitute number 14 on up front"),
             ("defend", "Step by step on the phone",
              "The plan comes along on the phone. Press play and the attack or the defence runs step by step, so everyone sees how the idea fits together.",
-             "«When we defend» in Matchday on a phone, step 2 of 5: runs drawn on the pitch"),
+             "The attack in the Matchday app, step 3 of 5: «Into the half-space» with a pass and a run drawn in, and the play button below"),
             ("corners", "Set pieces",
              "Attacking and defending corners with who stands where. Add short instructions to each page so everyone knows their job.",
              "Attacking corners in Matchday on a computer: the players around the box and the ball at the near post"),
             ("pdf", "Share with the players",
-             "Download a clean PDF with the line-up, instructions and key messages, or send a link that opens straight in the browser. Players need no account.",
-             "The PDF from Matchday with instructions, key messages and the starting line-up"),
+             "Download a clean PDF with the line-up, instructions and key messages, or send the line-up and the match plan as a link. It opens straight in the browser or in the app, and players need no account.",
+             "The PDF from Matchday with instructions, key messages and the starting line-up, and the line-up with substitutes as players see it in the app"),
             ("stats", "After the match",
              "Enter the result and a comment. The stats show matches, goals and playing time per player through the season, so you can see that everyone plays.",
              "Stats in Matchday on a computer and a phone: matches, results and playing time per player for the season"),
@@ -131,13 +131,13 @@ C = {
 # Each row: the main picture, and for some a phone laid over a PC shot.
 VISUALS = {
     "build": ("pc", "pc-taktikk-verktoy", None),  # the board with its tools open
-    "lineup": ("phone", "mob-delt-lenke", None),  # the line-up with shirts, names and the bench (Stian)
-    "defend": ("phone", "mob-forsvar", None),
+    "lineup": ("tablet", "tab-laguttak-bytter", None),  # the coach dragging a substitute on
+    "defend": ("phone", "mob-steg-for-steg", None),  # a step of «Når vi angriper» in the app
     "corners": ("pc", "pc-cornere", None),
-    "pdf": ("pc", "pc-pdf", None),
+    "pdf": ("pc", "pc-pdf", "mob-oppstilling-innbyttere"),  # the PDF and the line-up in the players' app
     "stats": ("pc", "pc-statistikk", "mob-statistikk"),
 }
-EN = {"pc-taktikk-verktoy", "pc-kampplan-angrep", "pc-pdf", "mob-laguttak", "mob-delt-lenke"}  # also taken in English
+EN = {"tab-laguttak-bytter", "mob-steg-for-steg", "mob-oppstilling-innbyttere", "pc-taktikk-verktoy", "pc-kampplan-angrep", "pc-pdf", "mob-laguttak", "mob-delt-lenke"}  # also taken in English
 
 
 def stem(name: str, lang: str) -> str:
@@ -157,8 +157,16 @@ def phone(name: str, alt: str, lang: str, extra: str = "") -> str:
             f'<img src="/assets/img/md/{n}-700.jpg" width="700" height="1515" alt="{alt}" loading="lazy"></picture></div>')
 
 
+def tablet(name: str, alt: str, lang: str) -> str:
+    n = stem(name, lang)
+    return (f'<div class="mdphone mdphone--tablet"><picture><source type="image/webp" srcset="/assets/img/md/{n}-600.webp 600w, /assets/img/md/{n}-1000.webp 1000w" sizes="380px">'
+            f'<img src="/assets/img/md/{n}-1000.jpg" width="1000" height="1439" alt="{alt}" loading="lazy"></picture></div>')
+
+
 def visual(key: str, alt: str, lang: str) -> str:
     kind, main, over = VISUALS[key]
+    if kind == "tablet":
+        return tablet(main, alt, lang)
     if kind == "phone":
         return phone(main, alt, lang)
     shot = pc(main, alt, lang)

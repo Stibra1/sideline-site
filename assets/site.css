@@ -329,3 +329,8 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdrow--wide .mdrow__text { order: -1; }
 .mdrow--wide .mdrow__text p { max-width: 46rem; }
 .mdrow--wide .mdbrowser__bar { padding: 11px 14px; }
+
+/* A tablet: wider frame, same black bezel as the phones. */
+.mdphone--tablet { width: min(100%, 380px); padding: 10px; border-radius: 30px; }
+.mdphone--tablet img { border-radius: 20px; }
+@media (min-width: 900px) { .mdrow--narrow .mdrow__visual .mdphone--tablet { width: 380px; } }
