@@ -334,3 +334,36 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdphone--tablet { width: min(100%, 380px); padding: 10px; border-radius: 30px; }
 .mdphone--tablet img { border-radius: 20px; }
 @media (min-width: 900px) { .mdrow--narrow .mdrow__visual .mdphone--tablet { width: 380px; } }
+
+/* App pages (/football/ …): five features in a grid, and the list of the other apps. */
+@media (min-width: 760px) { .mdfacts--five { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .mdfacts--five { grid-template-columns: repeat(3, 1fr); } }
+.mdhero .badges { margin: 0; }
+.mdhero__visual .mdphone { margin: 0 auto; }
+.mdmore__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 17px; }
+.mdmore__list a { font-weight: 700; }
+
+/* Support FAQ as expandable rows (Dec 2026, FAQPage schema). */
+.faq details.card summary { cursor: pointer; font-weight: 700; }
+.faq details.card p { margin: 8px 0 0; }
+
+/* Guides (/guider/): one readable column. */
+.guide { width: 100%; max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+.guide__crumbs { font-size: 14px; color: var(--color-muted); margin-bottom: 18px; }
+.guide__title { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(32px, 5.5vw, 48px); font-weight: 600; line-height: 1.05; text-transform: uppercase; }
+.guide__lead { margin: 0 0 28px; font-size: 19px; color: var(--color-text-body); }
+.guide h2 { margin: 36px 0 10px; font-size: 24px; line-height: 1.2; }
+.guide p, .guide li { font-size: 17px; line-height: 1.65; color: var(--color-text-body); }
+.guide ul { padding-left: 1.2em; }
+.guide__table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 15px; }
+.guide__table th, .guide__table td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--color-line); }
+.guide__table th { font-weight: 700; }
+@media (max-width: 600px) { .guide__table { display: block; overflow-x: auto; } }
+.guide__cta { margin: 40px 0 0; padding: 24px; border: 1px solid var(--color-line); border-radius: 20px; background: var(--color-card); }
+.guide__cta h2 { margin-top: 0; }
+.guide__more { margin-top: 40px; }
+.guide__list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.guide__list a { display: block; padding: 22px; border: 1px solid var(--color-line); border-radius: 20px; background: var(--color-card); color: inherit; text-decoration: none; }
+.guide__list a:hover h2 { text-decoration: underline; }
+.guide__list h2 { margin: 0 0 6px; font-size: 21px; }
+.guide__list p { margin: 0; }

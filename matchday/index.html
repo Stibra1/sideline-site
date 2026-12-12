@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sideline Matchday – kamptaktikk for fotballtreneren</title>
-<meta name="description" content="Bygg kamptaktikk og del med spillere via app, lenke eller PDF: laguttak, bytter, angrep, forsvar, dødballer og statistikk. 30 dager gratis, så 99 kr i året per trener.">
+<meta name="description" content="Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.">
 <meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sideline.no/matchday/">
 <meta property="og:site_name" content="Sideline">
 <meta property="og:title" content="Sideline Matchday – kamptaktikk for fotballtreneren">
-<meta property="og:description" content="Bygg kamptaktikk og del med spillere via app, lenke eller PDF: laguttak, bytter, angrep, forsvar, dødballer og statistikk. 30 dager gratis, så 99 kr i året per trener.">
+<meta property="og:description" content="Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.">
 <meta property="og:url" content="https://sideline.no/matchday/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sideline.no/assets/og/sideline-og.jpg">
@@ -26,6 +26,70 @@
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://sideline.no/matchday/#app",
+   "name": "Sideline Matchday",
+   "url": "https://matchday.sideline.no",
+   "description": "Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Web, iOS, Android",
+   "inLanguage": "nb",
+   "image": "https://sideline.no/assets/img/md/pc-taktikk-verktoy-1600.jpg",
+   "offers": {
+    "@type": "Offer",
+    "price": "99",
+    "priceCurrency": "NOK",
+    "description": "Gratis i 30 dager fra du oppretter kontoen. Betal med kort eller Vipps, og avslutt når du vil."
+   },
+   "publisher": {
+    "@id": "https://sideline.no/#organization"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Må spillerne ha konto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nei. Bare trenerne har konto. Spillerne får planen som lenke eller PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan flere trenere jobbe i samme plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Inviter de andre trenerne til laget, så ser og endrer dere den samme planen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hva skjer når prøveperioden er over?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da trengs et abonnement for å fortsette. Uten abonnement kan du fortsatt eksportere alt, logge ut og slette kontoen. Ingenting slettes fordi prøveperioden er over."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvor lagres planene?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I kontoen din, så du har dem på alle enhetene dine. Spillerne er bare fornavn, nummer og posisjoner."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="site">
 <a class="skiplink" href="#innhold">Hopp til innhold</a>
@@ -99,7 +163,7 @@
 <section class="mdfaq" aria-labelledby="faq-title">
 <h2 id="faq-title" class="section-title">Spørsmål og svar</h2>
 <details><summary>Må spillerne ha konto?</summary><p>Nei. Bare trenerne har konto. Spillerne får planen som lenke eller PDF.</p></details><details><summary>Kan flere trenere jobbe i samme plan?</summary><p>Ja. Inviter de andre trenerne til laget, så ser og endrer dere den samme planen.</p></details><details><summary>Hva skjer når prøveperioden er over?</summary><p>Da trengs et abonnement for å fortsette. Uten abonnement kan du fortsatt eksportere alt, logge ut og slette kontoen. Ingenting slettes fordi prøveperioden er over.</p></details><details><summary>Hvor lagres planene?</summary><p>I kontoen din, så du har dem på alle enhetene dine. Spillerne er bare fornavn, nummer og posisjoner.</p></details>
-<p class="mdfaq__mail">Spørsmål? Skriv til <a href="mailto:support@sideline.no">support@sideline.no</a>.</p>
+<p class="mdfaq__mail">Spørsmål? Skriv til <!--email_off--><a href="mailto:support@sideline.no">support@sideline.no</a><!--/email_off-->.</p>
 </section>
 <section class="finalcta" aria-labelledby="final-title">
 <h2 id="final-title">Klar for neste kamp?</h2>
@@ -112,12 +176,12 @@
 <div class="sitefoot__grid">
 <div class="sitefoot__brand"><a class="mark" href="/"><span class="mark__sideline">Sideline</span></a><p>Apper for trenere, lagledere og foreldre. Fra benken til lagkassa.</p></div>
 <nav class="sitefoot__col" aria-label="Sideline Spons"><h2 class="sitefoot__title">Sideline Spons</h2><ul><li><a href="https://spons.sideline.no/slik-fungerer-det">Slik fungerer det</a></li><li><a href="https://spons.sideline.no/pris">Pris</a></li><li><a href="https://spons.sideline.no/bli-med">Har du lagkode?</a></li><li><a href="https://spons.sideline.no/spons-og-vipps">Spons og Vipps</a></li></ul></nav>
-<nav class="sitefoot__col" aria-label="Apper"><h2 class="sitefoot__title">Apper</h2><ul><li><a href="/matchday/">Sideline Matchday</a></li><li><a href="https://apps.apple.com/no/app/id6818266063">Sideline: Insights</a></li><li><a href="https://apps.apple.com/no/app/id6816678735">Sideline: Football</a></li><li><a href="https://apps.apple.com/no/app/id6817756823">Sideline: Handball</a></li><li><a href="https://apps.apple.com/no/app/id6819058783">Sideline: Basketball</a></li><li><a href="https://apps.apple.com/no/app/id6820581905">Sideline: Playbook</a></li></ul></nav>
-<nav class="sitefoot__col" aria-label="Sideline"><h2 class="sitefoot__title">Sideline</h2><ul><li><a href="/support/">Støtte</a></li><li><a href="/privacy/">Personvern</a></li><li><a href="mailto:support@sideline.no">Kontakt</a></li></ul></nav>
+<nav class="sitefoot__col" aria-label="Apper"><h2 class="sitefoot__title">Apper</h2><ul><li><a href="/matchday/">Sideline Matchday</a></li><li><a href="/insights/">Sideline: Insights</a></li><li><a href="/football/">Sideline: Football</a></li><li><a href="/handball/">Sideline: Handball</a></li><li><a href="/basketball/">Sideline: Basketball</a></li><li><a href="/playbook/">Sideline: Playbook</a></li></ul></nav>
+<nav class="sitefoot__col" aria-label="Sideline"><h2 class="sitefoot__title">Sideline</h2><ul><li><a href="/guider/">Guider for trenere</a></li><li><a href="/support/">Støtte</a></li><li><a href="/privacy/">Personvern</a></li><li><!--email_off--><a href="mailto:support@sideline.no">Kontakt</a><!--/email_off--></li></ul></nav>
 </div>
 <div class="sitefoot__bottom">
 <nav class="langs" aria-label="Språk"><span>Norsk</span><a href="/en/matchday/" hreflang="en" lang="en">English</a></nav>
-<p>© 2026 Braastad Software &amp; App Utvikling · Org.nr. 938 698 503 · Brokvollveien 12, 3032 Drammen · <a href="mailto:support@sideline.no">support@sideline.no</a></p>
+<p>© 2026 Braastad Software &amp; App Utvikling · Org.nr. 938 698 503 · Brokvollveien 12, 3032 Drammen · <!--email_off--><a href="mailto:support@sideline.no">support@sideline.no</a><!--/email_off--></p>
 </div>
 </footer>
 <script src="/assets/site.js" defer></script>

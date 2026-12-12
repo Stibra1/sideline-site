@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from site_frame import (ADDRESS, COMPANY, FONT_PRELOAD, GOOGLE_PLAY_SPONS, MATCHDAY, MATCHDAY_PAGE, ORG_NO, T, app_store, footer,
+from site_frame import (ADDRESS, COMPANY, FONT_PRELOAD, GOOGLE_PLAY_SPONS, MATCHDAY, MATCHDAY_PAGE, ORG_NO, T, app_page, app_store, protect_mail, footer,
                         header, modern_head)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,7 +144,7 @@ def page(lang: str) -> str:
     topics = "".join(f'<li><a href="https://spons.sideline.no{p}">{label}</a></li>' for p, label in c["topics"])
     if c["film"]:
         film = f"""<figure class="spons__film">
-<div class="phone"><video src="/assets/video/spons-howto-nb.mp4" poster="/assets/video/spons-howto-nb.jpg" width="720" height="1280" autoplay muted loop playsinline controls preload="metadata" aria-label="{c['film_label']}"></video></div>
+<div class="phone"><video src="/assets/video/spons-howto-nb.mp4" poster="/assets/video/spons-howto-nb.jpg" width="720" height="1280" muted loop playsinline controls preload="none" data-autoplay-visible aria-label="{c['film_label']}"></video></div>
 <figcaption>{c['film']} <a href="mailto:support@sideline.no">support@sideline.no</a></figcaption>
 </figure>"""
     else:
@@ -156,7 +156,8 @@ def page(lang: str) -> str:
 
     apps = "".join(f"""<article class="app">
 <img class="app__shot" src="/assets/img/{shot}" width="600" height="1298" alt="{alt}" loading="lazy">
-<div><h3>{name}</h3><p>{text}</p>
+<div><h3><a href="{app_page(app, lang)}">{name}</a></h3><p>{text}</p>
+<p><a class="homelink" href="{app_page(app, lang)}">{c['m_more'].replace('Matchday', name.split(': ')[1])} →</a></p>
 <p class="badges"><a class="badge" href="{app_store(app, lang)}"><img src="/assets/badges/app-store-{badge}.svg" width="150" height="50" alt="{c['store_alt']}" loading="lazy"></a></p></div>
 </article>""" for app, shot, name, text, alt in c["apps"])
     points = "".join(f"<li>{x}</li>" for x in c["m_points"])
@@ -233,8 +234,8 @@ def page(lang: str) -> str:
 
 
 def main():
-    (ROOT / "index.html").write_text(page("nb"))
-    (ROOT / "en" / "index.html").write_text(page("en"))
+    (ROOT / "index.html").write_text(protect_mail(page("nb")))
+    (ROOT / "en" / "index.html").write_text(protect_mail(page("en")))
     print("Front pages written.")
 
 

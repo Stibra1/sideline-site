@@ -3,7 +3,7 @@
 
     python3 tools/make_shared_pages.py
 
-Outputs /privacy/, /privacy/en/, /support/, /support/en/ and turns the old
+Outputs /privacy/, /en/privacy/, /support/, /en/support/ and turns the old
 /handball/privacy|support pages into redirects to the shared ones (the
 Handball App Store listing points there).
 """
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from site_frame import FONT_PRELOAD, footer as site_footer, header as site_header, modern_head
+from site_frame import FONT_PRELOAD, app_page, faq_schema, protect_mail, footer as site_footer, header as site_header, modern_head
 
 ROOT = Path(__file__).resolve().parents[1]
 UPDATED = {"nb": "21. november 2026", "en": "21 November 2026"}
@@ -44,10 +44,10 @@ APPS = [
      "utvikling over tid.",
      "Match stats for football and handball: heat maps, player cards and "
      "development over time."),
-    ("Sideline: Basketball", None,
+    ("Sideline: Basketball", "6819058783",
      "Skudd, fouls og spillerstatistikk for basketballtrenere.",
      "Shots, fouls and player stats for basketball coaches."),
-    ("Sideline: Playbook", None,
+    ("Sideline: Playbook", "6820581905",
      "Taktikktavle og øvelsesbank for fotball: tegn trekk, spill dem av og "
      "del dem som bilder.",
      "Tactics board and drill library for football: draw plays, animate "
@@ -62,9 +62,9 @@ T = {
         privacy_desc="Personvern i Sideline-appene: ingen konto, ingen "
                      "sporing og ingen reklame. Alt lagres kun på din iPhone, "
                      "og ingenting sendes til utvikleren.",
-        support_title="Støtte – Sideline-appene",
-        support_desc="Hjelp og vanlige spørsmål for Sideline: Football, "
-                     "Handball, Insights, Basketball og Playbook.",
+        support_title="Støtte og vanlige spørsmål – Sideline-appene",
+        support_desc="Hjelp og vanlige spørsmål for Sideline: Football, Handball, Insights, "
+                     "Basketball og Playbook: konto, data, språk, sletting og feilmelding.",
         coming="Kommer snart", store="App Store",
         updated="Sist oppdatert",
         copyright="© 2026 Braastad Software &amp; App Utvikling",
@@ -79,9 +79,9 @@ T = {
         privacy_desc="Privacy in the Sideline apps: no account, no tracking "
                      "and no ads. Everything stays on your iPhone, and nothing "
                      "is sent to the developer.",
-        support_title="Support – the Sideline apps",
-        support_desc="Help and FAQ for Sideline: Football, Handball, "
-                     "Insights, Basketball and Playbook.",
+        support_title="Support and FAQ – the Sideline coach apps",
+        support_desc="Help and FAQ for Sideline: Football, Handball, Insights, Basketball and "
+                     "Playbook: accounts, your data, languages, deleting and reporting a bug.",
         coming="Coming soon", store="App Store",
         updated="Last updated",
         copyright="© 2026 Braastad Software &amp; App Utvikling",
@@ -178,7 +178,7 @@ PRIVACY = {
 
 FAQ = {
     "nb": [
-        ("Trenger jeg en konto?", "Nei. Ingen av appene har konto eller innlogging."),
+        ("Trenger jeg en konto?", "Nei. Football, Handball, Insights, Basketball og Playbook har ingen konto eller innlogging. Sideline Spons og Sideline Matchday har konto, fordi lag og planer deles med andre."),
         ("Hvor lagres dataene mine?", "Kun lokalt på din iPhone. Ingenting sendes til utvikleren eller til andre, og appene fungerer uten nett."),
         ("Kan jeg flytte data mellom appene?", "Nei, hver app har sine egne data på telefonen. De deler ingenting med hverandre."),
         ("Hva skjer når jeg deler et bilde eller eksporterer CSV?", "Bildet eller filen lages på enheten din og deles bare når du selv velger det, via delingsmenyen i iOS (for eksempel e-post, meldinger, Spond eller Filer). Appene sender ingenting på egen hånd."),
@@ -188,7 +188,7 @@ FAQ = {
         ("Hvordan melder jeg fra om en feil?", 'Send en e-post til <a href="mailto:support@sideline.no">support@sideline.no</a>. Skriv hvilken app det gjelder, hva du gjorde og hva som skjedde, hvilken iPhone-modell og iOS-versjon du har, og legg ved et skjermbilde hvis du kan.'),
     ],
     "en": [
-        ("Do I need an account?", "No. None of the apps have an account or sign-in."),
+        ("Do I need an account?", "No. Football, Handball, Insights, Basketball and Playbook have no account or sign-in. Sideline Spons and Sideline Matchday do, because teams and plans are shared with others."),
         ("Where is my data stored?", "Only on your iPhone. Nothing is sent to the developer or anyone else, and the apps work offline."),
         ("Can I move data between the apps?", "No, each app keeps its own data on your phone. They don't share anything with each other."),
         ("What happens when I share a picture or export a CSV?", "The picture or file is created on your device and only shared when you choose to, through the iOS share sheet (for example email, Messages, Spond or Files). The apps never send anything on their own."),
@@ -215,22 +215,29 @@ HEADINGS = {
                privacy_text='Ingen av Sideline-appene samler inn '
                             'personopplysninger. Les '
                             '<a href="/privacy/">personvernerklæringen</a> '
-                            '(<a href="/privacy/en/" hreflang="en">English</a>).'),
+                            '(<a href="/en/privacy/" hreflang="en">English</a>).'),
     "en": dict(apps="The apps", faq="FAQ", contact="Contact",
                privacy="Privacy", email="Email", dev="Developer",
                dev_who="Stian Braastad, Oslo, Norway",
                privacy_text='None of the Sideline apps collect personal data. '
-                            'Read the <a href="/privacy/en/">privacy policy</a> '
+                            'Read the <a href="/en/privacy/">privacy policy</a> '
                             '(<a href="/privacy/" hreflang="nb">norsk</a>).'),
 }
 
 
 def url(kind, lang):
-    return f"/{kind}/" if lang == "nb" else f"/{kind}/en/"
+    return f"/{kind}/" if lang == "nb" else f"/en/{kind}/"
 
 
-def head(lang, kind, title, desc):
+def head(lang, kind, title, desc, schema=None):
+    """schema: schema.org objects for a JSON-LD @graph (the support page's FAQPage)."""
+    import json
     t = T[lang]
+    ld = ""
+    if schema:
+        ld = ('\n<script type="application/ld+json">\n'
+              + json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False, indent=1)
+              + "\n</script>")
     canonical = f"https://sideline.no{url(kind, lang)}"
     locale = "nb_NO" if lang == "nb" else "en_GB"
     alt_locale = "en_GB" if lang == "nb" else "nb_NO"
@@ -267,7 +274,7 @@ def head(lang, kind, title, desc):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/site.css">
-""" + FONT_PRELOAD + """
+""" + FONT_PRELOAD + ld + """
 </head>
 <body class="site">
 """ + site_header(lang, url(kind, lang), url(kind, t['other'])) + """
@@ -311,19 +318,21 @@ def support(lang):
                     f'{t["store"]}</a>')
         else:
             link = f'<span style="color:var(--muted)">{t["coming"]}</span>'
-        parts.append(f"""<div class="app-card"><h3>{name}</h3><p>{text}</p><nav>{link}</nav></div>""")
+        page = app_page(name.split(": ")[1].lower(), lang)
+        more = "Les mer" if lang == "nb" else "Read more"
+        parts.append(f"""<div class="app-card"><h3><a href="{page}">{name}</a></h3><p>{text}</p><nav><a href="{page}">{more}</a> · {link}</nav></div>""")
     parts.append(f"""</div>
 <h2>{h['faq']}</h2>
 <div class="faq">""")
     for question, answer in FAQ[lang]:
-        parts.append(f"""<div class="card"><h3>{question}</h3><p>{answer}</p></div>""")
+        parts.append(f"""<details class="card"><summary>{question}</summary><p>{answer}</p></details>""")
     parts.append(f"""</div>
 <h2>{h['contact']}</h2>
 <div class="card contact"><p style="margin:0">{h['email']}: <a href="mailto:support@sideline.no">support@sideline.no</a><br>{h['dev']}: {h['dev_who']}</p></div>
 <h2>{h['privacy']}</h2>
 <p>{h['privacy_text']}</p>
 """)
-    return (head(lang, "support", t["support_title"], t["support_desc"])
+    return (head(lang, "support", t["support_title"], t["support_desc"], [faq_schema(FAQ[lang])])
             + "\n".join(parts) + foot(lang, "support"))
 
 
@@ -341,7 +350,7 @@ def main():
         for kind, render in (("privacy", privacy), ("support", support)):
             out = ROOT / url(kind, lang).strip("/") / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(render(lang))
+            out.write_text(protect_mail(render(lang)))
     for kind, nb_title, en_title in (
         ("privacy", "Personvern – Sideline", "Privacy – Sideline"),
         ("support", "Støtte – Sideline", "Support – Sideline"),
@@ -349,8 +358,9 @@ def main():
         (ROOT / f"handball/{kind}/index.html").write_text(
             redirect(f"/{kind}/", nb_title))
         (ROOT / f"handball/{kind}/en/index.html").write_text(
-            redirect(f"/{kind}/en/", en_title))
-    (ROOT / "handball/index.html").write_text(redirect("/support/", "Sideline"))
+            redirect(f"/en/{kind}/", en_title))
+        # The old English address (until Dec 2026); App Store and Google Play listings link to it.
+        (ROOT / f"{kind}/en/index.html").write_text(redirect(f"/en/{kind}/", en_title))
     print("Shared privacy and support pages written.")
 
 

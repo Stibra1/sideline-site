@@ -13,14 +13,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from site_frame import FONT_PRELOAD, MATCHDAY, MATCHDAY_PAGE, T, footer, header, modern_head
+from site_frame import MATCHDAY, MATCHDAY_PAGE, T, faq_schema, footer, header, page_head, protect_mail
 
 ROOT = Path(__file__).resolve().parents[1]
 
 C = {
     "nb": {
         "title": "Sideline Matchday – kamptaktikk for fotballtreneren",
-        "desc": "Bygg kamptaktikk og del med spillere via app, lenke eller PDF: laguttak, bytter, angrep, forsvar, dødballer og statistikk. 30 dager gratis, så 99 kr i året per trener.",
+        "desc": "Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.",
         "kicker": "Sideline Matchday",
         "h1": "Bygg kamptaktikk og del med spillere via app, lenke eller PDF",
         "lead": "Matchday er kampplanen for fotballtreneren: laguttak, bytter, hvordan laget angriper og forsvarer, dødballer og korte beskjeder. Spillerne får planen som lenke eller PDF, og hele trenerteamet jobber i samme plan.",
@@ -73,7 +73,7 @@ C = {
     },
     "en": {
         "title": "Sideline Matchday – match tactics for the football coach",
-        "desc": "Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack, defence, set pieces and stats. 30 days free, then NOK 99 a year per coach.",
+        "desc": "Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.",
         "kicker": "Sideline Matchday",
         "h1": "Build match tactics and share them with players by app, link or PDF",
         "lead": "Matchday is the match plan for the football coach: line-up, substitutions, how the team attacks and defends, set pieces and short instructions. Players get the plan as a link or a PDF, and the whole coaching team works in the same plan.",
@@ -177,35 +177,13 @@ def visual(key: str, alt: str, lang: str) -> str:
 
 def head(lang: str, c: dict) -> str:
     url = f"https://sideline.no{MATCHDAY_PAGE[lang]}"
-    og = "sideline-og.jpg" if lang == "nb" else "sideline-og-en.jpg"
-    return modern_head(f"""<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{c['title']}</title>
-<meta name="description" content="{c['desc']}">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
-<meta name="referrer" content="no-referrer">
-<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="nb" href="https://sideline.no{MATCHDAY_PAGE['nb']}">
-<link rel="alternate" hreflang="en" href="https://sideline.no{MATCHDAY_PAGE['en']}">
-<link rel="alternate" hreflang="x-default" href="https://sideline.no{MATCHDAY_PAGE['nb']}">
-<meta property="og:site_name" content="Sideline">
-<meta property="og:title" content="{c['title']}">
-<meta property="og:description" content="{c['desc']}">
-<meta property="og:url" content="{url}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://sideline.no/assets/og/{og}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-{FONT_PRELOAD}
-<link rel="stylesheet" href="/assets/site.css">
-</head>""")
-
+    app = {"@type": "WebApplication", "@id": f"{url}#app", "name": "Sideline Matchday", "url": MATCHDAY,
+           "description": c["desc"], "applicationCategory": "SportsApplication", "operatingSystem": "Web, iOS, Android",
+           "inLanguage": lang, "image": f"https://sideline.no/assets/img/md/{'pc-taktikk-verktoy' if lang == 'nb' else 'pc-taktikk-verktoy-en'}-1600.jpg",
+           "offers": {"@type": "Offer", "price": "99", "priceCurrency": "NOK",
+                      "description": c["price_text"]},
+           "publisher": {"@id": "https://sideline.no/#organization"}}
+    return page_head(lang, MATCHDAY_PAGE["nb"], MATCHDAY_PAGE["en"], c["title"], c["desc"], [app, faq_schema(c["faq"])])
 
 def page(lang: str) -> str:
     c, t = C[lang], T[lang]
@@ -275,7 +253,7 @@ def main():
     for lang in ("nb", "en"):
         out = ROOT / MATCHDAY_PAGE[lang].strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(lang))
+        out.write_text(protect_mail(page(lang)))
     print("Matchday pages written.")
 
 
