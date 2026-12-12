@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sideline Matchday – kamptaktikk for fotballtreneren</title>
-<meta name="description" content="Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.">
+<title>Sideline Matchday – appen for fotballtreneren</title>
+<meta name="description" content="Sideline Matchday er appen der fotballtreneren planlegger kamper og treninger og sender dem til spillerne. Last ned appen eller se matchday.sideline.no.">
 <meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -14,8 +14,8 @@
 <link rel="alternate" hreflang="en" href="https://sideline.no/en/matchday/">
 <link rel="alternate" hreflang="x-default" href="https://sideline.no/matchday/">
 <meta property="og:site_name" content="Sideline">
-<meta property="og:title" content="Sideline Matchday – kamptaktikk for fotballtreneren">
-<meta property="og:description" content="Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.">
+<meta property="og:title" content="Sideline Matchday – appen for fotballtreneren">
+<meta property="og:description" content="Sideline Matchday er appen der fotballtreneren planlegger kamper og treninger og sender dem til spillerne. Last ned appen eller se matchday.sideline.no.">
 <meta property="og:url" content="https://sideline.no/matchday/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sideline.no/assets/og/sideline-og.jpg">
@@ -31,61 +31,31 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "WebApplication",
+   "@type": "MobileApplication",
    "@id": "https://sideline.no/matchday/#app",
    "name": "Sideline Matchday",
    "url": "https://matchday.sideline.no",
-   "description": "Bygg kamptaktikk og del den med spillerne via app, lenke eller PDF: laguttak, bytter, angrep og forsvar. 30 dager gratis, så 99 kr i året.",
+   "description": "Sideline Matchday er appen der fotballtreneren planlegger kamper og treninger og sender dem til spillerne. Last ned appen eller se matchday.sideline.no.",
    "applicationCategory": "SportsApplication",
-   "operatingSystem": "Web, iOS, Android",
+   "operatingSystem": "iOS, Android, Web",
    "inLanguage": "nb",
-   "image": "https://sideline.no/assets/img/md/pc-taktikk-verktoy-1600.jpg",
+   "installUrl": [
+    "https://apps.apple.com/app/id6840438183",
+    "https://play.google.com/store/apps/details?id=no.sideline.matchday"
+   ],
+   "sameAs": [
+    "https://matchday.sideline.no",
+    "https://apps.apple.com/app/id6840438183",
+    "https://play.google.com/store/apps/details?id=no.sideline.matchday"
+   ],
    "offers": {
     "@type": "Offer",
     "price": "99",
-    "priceCurrency": "NOK",
-    "description": "Gratis i 30 dager fra du oppretter kontoen. Betal med kort eller Vipps, og avslutt når du vil."
+    "priceCurrency": "NOK"
    },
    "publisher": {
     "@id": "https://sideline.no/#organization"
    }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Må spillerne ha konto?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Nei. Bare trenerne har konto. Spillerne får planen som lenke eller PDF."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Kan flere trenere jobbe i samme plan?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Ja. Inviter de andre trenerne til laget, så ser og endrer dere den samme planen."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Hva skjer når prøveperioden er over?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Da trengs et abonnement for å fortsette. Uten abonnement kan du fortsatt eksportere alt, logge ut og slette kontoen. Ingenting slettes fordi prøveperioden er over."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Hvor lagres planene?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "I kontoen din, så du har dem på alle enhetene dine. Spillerne er bare fornavn, nummer og posisjoner."
-     }
-    }
-   ]
   }
  ]
 }
@@ -115,62 +85,15 @@
 <section class="mdhero" aria-labelledby="md-title">
 <div class="mdhero__text">
 <p class="kicker">Sideline Matchday</p>
-<h1 id="md-title" class="mdhero__title">Bygg kamptaktikk og del med spillere via app, lenke eller PDF</h1>
-<p class="mdhero__lead">Matchday er kampplanen for fotballtreneren: laguttak, bytter, hvordan laget angriper og forsvarer, dødballer og korte beskjeder. Spillerne får planen som lenke eller PDF, og hele trenerteamet jobber i samme plan.</p>
-<p class="mdhero__actions"><a class="btn btn--primary btn--lg" href="https://matchday.sideline.no">Prøv Matchday gratis</a><a class="btn btn--ghost btn--lg" href="#slik">Se hvordan det virker</a></p>
-<p class="mdhero__note">30 dager gratis, så 99 kr i året per trener. Ingen binding.</p>
-</div>
-<figure class="mdhero__visual"><img src="/assets/img/matchday-attack-nb.svg" width="728" height="1182" alt="Animert angrep fra Matchday-demoen: backen går høyt, midtbanen faller ned, vingen går inn i halvrommet, backen løper bak forsvaret og slår cutback til spissen" fetchpriority="high"></figure>
-</section>
-<div class="home">
-<section id="slik" aria-labelledby="how-title">
-<h2 id="how-title" class="section-title">Fra laguttak til statistikk</h2>
-<p class="section-lead">Alt treneren trenger rundt en kamp, på ett sted. Bildene er fra demoen, som du kan prøve uten konto.</p>
-<div class="mdrows"><article class="mdrow mdrow--wide">
-<figure class="mdrow__visual"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-taktikk-verktoy-900.webp 900w, /assets/img/md/pc-taktikk-verktoy-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-taktikk-verktoy-1600.jpg" width="1600" height="1000" alt="Taktikktavla i Matchday på PC: verktøy for spillere, linjer, tekst og formasjoner til venstre, banen med løp og pasninger tegnet inn, og en valgt spiller med farge og størrelse" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Bygg taktikken på PC</h3><p>Taktikktavla på nett gir deg hele banen og alle verktøyene: velg formasjon, dra spillerne på plass, tegn løp, pasninger og skudd, skriv på tavla, og bygg angrep, forsvar og dødballer steg for steg. Når planen er klar, deler du lagoppstillingen og kampplanen med spillerne via en lenke eller rett i appen.</p></div>
-</article><article class="mdrow mdrow--flip mdrow--narrow">
-<figure class="mdrow__visual"><div class="mdphone mdphone--tablet"><picture><source type="image/webp" srcset="/assets/img/md/tab-laguttak-bytter-600.webp 600w, /assets/img/md/tab-laguttak-bytter-1000.webp 1000w" sizes="380px"><img src="/assets/img/md/tab-laguttak-bytter-1000.jpg" width="1000" height="1439" alt="Laguttaket i Matchday på nettbrett: banen med spillerne, og treneren som drar innbytter nummer 14 inn på topp" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Laguttak og bytter</h3><p>Dra spillerne inn på banen og ut på benken. Lag egen oppstilling for andre omgang, og se spilletiden for hver spiller før kampen.</p></div>
-</article><article class="mdrow mdrow--narrow">
-<figure class="mdrow__visual"><div class="mdphone"><picture><source type="image/webp" srcset="/assets/img/md/mob-steg-for-steg-400.webp 400w, /assets/img/md/mob-steg-for-steg-700.webp 700w" sizes="300px"><img src="/assets/img/md/mob-steg-for-steg-700.jpg" width="700" height="1515" alt="Angrepet i Matchday-appen, steg 3 av 5: «Inn i halvrommet» med pasning og løp tegnet inn, og avspillingsknappen under" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Steg for steg på mobilen</h3><p>Planen følger med på mobilen. Trykk på avspilling, så går angrepet eller forsvaret steg for steg, og alle ser hvordan ideen henger sammen.</p></div>
-</article><article class="mdrow mdrow--flip">
-<figure class="mdrow__visual"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-cornere-900.webp 900w, /assets/img/md/pc-cornere-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-cornere-1600.jpg" width="1600" height="1000" alt="Offensive cornere i Matchday på PC: spillerne rundt feltet og ballen ved første stolpe" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Dødballer</h3><p>Offensive og defensive cornere med hvem som står hvor. Legg korte instruksjoner på hver side, så vet alle hva de skal gjøre.</p></div>
-</article><article class="mdrow">
-<figure class="mdrow__visual"><div class="mdcombo"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-pdf-900.webp 900w, /assets/img/md/pc-pdf-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-pdf-1600.jpg" width="1600" height="1000" alt="PDF-en fra Matchday med instruksjoner, hovedbudskap og startoppstillingen, og lagoppstillingen med innbyttere slik spillerne ser den i appen" loading="lazy"></picture></div><div class="mdphone mdphone--float"><picture><source type="image/webp" srcset="/assets/img/md/mob-oppstilling-innbyttere-400.webp 400w, /assets/img/md/mob-oppstilling-innbyttere-700.webp 700w" sizes="300px"><img src="/assets/img/md/mob-oppstilling-innbyttere-700.jpg" width="700" height="1515" alt="" loading="lazy"></picture></div></div></figure>
-<div class="mdrow__text"><h3>Del med spillerne</h3><p>Last ned en ryddig PDF med laguttak, instruksjoner og hovedbudskap, eller send lagoppstillingen og kampplanen som en lenke. Den åpnes rett i nettleseren eller i appen, og spillerne trenger ingen konto.</p></div>
-</article><article class="mdrow mdrow--flip">
-<figure class="mdrow__visual"><div class="mdcombo"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-statistikk-900.webp 900w, /assets/img/md/pc-statistikk-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-statistikk-1600.jpg" width="1600" height="1000" alt="Statistikk i Matchday på PC og mobil: kamper, resultater og spilletid per spiller for sesongen" loading="lazy"></picture></div><div class="mdphone mdphone--float"><picture><source type="image/webp" srcset="/assets/img/md/mob-statistikk-400.webp 400w, /assets/img/md/mob-statistikk-700.webp 700w" sizes="300px"><img src="/assets/img/md/mob-statistikk-700.jpg" width="700" height="1515" alt="" loading="lazy"></picture></div></div></figure>
-<div class="mdrow__text"><h3>Etter kampen</h3><p>Før inn resultatet og en kommentar. Statistikken viser kamper, mål og spilletid per spiller gjennom sesongen, så du ser at alle får spille.</p></div>
-</article></div>
-</section>
-<ul class="mdfacts"><li><h3>Laget for barnefotball</h3><p>En spiller er et fornavn, et draktnummer og posisjoner. Ingen fødselsdato, telefon eller e-post.</p></li><li><h3>Hele trenerteamet</h3><p>Inviter de andre trenerne, så jobber dere i samme plan på hver deres telefon eller PC.</p></li><li><h3>Ni språk</h3><p>Norsk, svensk, dansk, engelsk, tysk, nederlandsk, fransk, spansk og portugisisk.</p></li></ul>
-<section class="mdbuy" aria-label="Pris">
-<div class="mdprice">
-<h2 class="mdprice__title">Pris</h2>
-<p class="mdprice__big">99 kr <span>i året per trener</span></p>
-<p>Gratis i 30 dager fra du oppretter kontoen. Betal med kort eller Vipps, og avslutt når du vil.</p>
-<a class="btn btn--primary" href="https://matchday.sideline.no">Prøv Matchday gratis</a>
-</div>
-<div id="apper" class="mdapps">
-<h2 class="mdprice__title">Appene kommer snart</h2>
-<p>Matchday kommer til App Store og Google Play. Til da bruker du Matchday i nettleseren på PC, nettbrett og mobil, med samme konto.</p>
-<p class="mdapps__badges"><span class="mdapps__badge"><img src="/assets/badges/app-store-nb.svg" width="150" height="50" alt="App Store: kommer snart"></span><span class="mdapps__badge mdapps__badge--gp"><img src="/assets/badges/google-play-nb.png" width="168" height="65" alt="Google Play: kommer snart"></span><span class="mdapps__soon">Kommer snart</span></p>
-</div>
-</section>
-<section class="mdfaq" aria-labelledby="faq-title">
-<h2 id="faq-title" class="section-title">Spørsmål og svar</h2>
-<details><summary>Må spillerne ha konto?</summary><p>Nei. Bare trenerne har konto. Spillerne får planen som lenke eller PDF.</p></details><details><summary>Kan flere trenere jobbe i samme plan?</summary><p>Ja. Inviter de andre trenerne til laget, så ser og endrer dere den samme planen.</p></details><details><summary>Hva skjer når prøveperioden er over?</summary><p>Da trengs et abonnement for å fortsette. Uten abonnement kan du fortsatt eksportere alt, logge ut og slette kontoen. Ingenting slettes fordi prøveperioden er over.</p></details><details><summary>Hvor lagres planene?</summary><p>I kontoen din, så du har dem på alle enhetene dine. Spillerne er bare fornavn, nummer og posisjoner.</p></details>
+<h1 id="md-title" class="mdhero__title">Sideline Matchday</h1>
+<p class="mdhero__lead">Matchday er appen der fotballtreneren planlegger kamper og treninger og publiserer dem til spillerne. Spillere og foreldre følger laget gratis med lagkoden. Alt om Matchday, pris og guider for trenere finner du på matchday.sideline.no.</p>
+<p class="mdhero__actions"><a class="btn btn--primary btn--lg" href="https://matchday.sideline.no/">Gå til matchday.sideline.no</a></p>
+<p class="mdhero__note">30 dager gratis for trenere, så 99 kr i året.</p>
+<h2 class="mdprice__title">Last ned appen</h2>
+<p class="mdapps__badges"><a class="mdapps__badge" href="https://apps.apple.com/app/id6840438183"><img src="/assets/badges/app-store-nb.svg" width="150" height="50" alt="Last ned i App Store"></a><a class="mdapps__badge mdapps__badge--gp" href="https://play.google.com/store/apps/details?id=no.sideline.matchday"><img src="/assets/badges/google-play-nb.png" width="168" height="65" alt="Tilgjengelig på Google Play"></a></p>
 <p class="mdfaq__mail">Spørsmål? Skriv til <!--email_off--><a href="mailto:support@sideline.no">support@sideline.no</a><!--/email_off-->.</p>
-</section>
-<section class="finalcta" aria-labelledby="final-title">
-<h2 id="final-title">Klar for neste kamp?</h2>
-<p>Se demoen eller opprett en konto. 30 dager gratis.</p>
-<a class="btn btn--primary btn--lg" href="https://matchday.sideline.no">Prøv Matchday gratis</a>
-</section>
 </div>
+</section>
 </main>
 <footer class="sitefoot">
 <div class="sitefoot__grid">

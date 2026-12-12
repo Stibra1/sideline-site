@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sideline Matchday – match tactics for the football coach</title>
-<meta name="description" content="Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.">
+<title>Sideline Matchday – the app for football coaches</title>
+<meta name="description" content="Sideline Matchday is the app where football coaches plan matches and training and send them to the players. Get the app or visit matchday.sideline.no.">
 <meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -14,8 +14,8 @@
 <link rel="alternate" hreflang="en" href="https://sideline.no/en/matchday/">
 <link rel="alternate" hreflang="x-default" href="https://sideline.no/matchday/">
 <meta property="og:site_name" content="Sideline">
-<meta property="og:title" content="Sideline Matchday – match tactics for the football coach">
-<meta property="og:description" content="Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.">
+<meta property="og:title" content="Sideline Matchday – the app for football coaches">
+<meta property="og:description" content="Sideline Matchday is the app where football coaches plan matches and training and send them to the players. Get the app or visit matchday.sideline.no.">
 <meta property="og:url" content="https://sideline.no/en/matchday/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sideline.no/assets/og/sideline-og-en.jpg">
@@ -31,61 +31,31 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "WebApplication",
+   "@type": "MobileApplication",
    "@id": "https://sideline.no/en/matchday/#app",
    "name": "Sideline Matchday",
    "url": "https://matchday.sideline.no",
-   "description": "Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.",
+   "description": "Sideline Matchday is the app where football coaches plan matches and training and send them to the players. Get the app or visit matchday.sideline.no.",
    "applicationCategory": "SportsApplication",
-   "operatingSystem": "Web, iOS, Android",
+   "operatingSystem": "iOS, Android, Web",
    "inLanguage": "en",
-   "image": "https://sideline.no/assets/img/md/pc-taktikk-verktoy-en-1600.jpg",
+   "installUrl": [
+    "https://apps.apple.com/app/id6840438183",
+    "https://play.google.com/store/apps/details?id=no.sideline.matchday"
+   ],
+   "sameAs": [
+    "https://matchday.sideline.no",
+    "https://apps.apple.com/app/id6840438183",
+    "https://play.google.com/store/apps/details?id=no.sideline.matchday"
+   ],
    "offers": {
     "@type": "Offer",
     "price": "99",
-    "priceCurrency": "NOK",
-    "description": "Free for 30 days from when you create your account. Pay by card or Vipps, and cancel any time."
+    "priceCurrency": "NOK"
    },
    "publisher": {
     "@id": "https://sideline.no/#organization"
    }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Do the players need an account?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Only coaches have accounts. Players get the plan as a link or a PDF."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can several coaches work in the same plan?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Invite the other coaches to the team and you all see and edit the same plan."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What happens when the trial ends?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "You need a subscription to carry on. Without one you can still export everything, sign out and delete your account. Nothing is deleted because the trial ended."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Where are the plans kept?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "In your account, so you have them on all your devices. Players are only first names, numbers and positions."
-     }
-    }
-   ]
   }
  ]
 }
@@ -115,62 +85,15 @@
 <section class="mdhero" aria-labelledby="md-title">
 <div class="mdhero__text">
 <p class="kicker">Sideline Matchday</p>
-<h1 id="md-title" class="mdhero__title">Build match tactics and share them with players by app, link or PDF</h1>
-<p class="mdhero__lead">Matchday is the match plan for the football coach: line-up, substitutions, how the team attacks and defends, set pieces and short instructions. Players get the plan as a link or a PDF, and the whole coaching team works in the same plan.</p>
-<p class="mdhero__actions"><a class="btn btn--primary btn--lg" href="https://matchday.sideline.no">Try Matchday for free</a><a class="btn btn--ghost btn--lg" href="#slik">See how it works</a></p>
-<p class="mdhero__note">30 days free, then NOK 99 a year per coach. Cancel any time.</p>
-</div>
-<figure class="mdhero__visual"><img src="/assets/img/matchday-attack-en.svg" width="728" height="1182" alt="An animated attack from the Matchday demo: the full back goes high, the midfielder drops, the winger goes into the half-space, the full back runs in behind and cuts the ball back to the striker" fetchpriority="high"></figure>
-</section>
-<div class="home">
-<section id="slik" aria-labelledby="how-title">
-<h2 id="how-title" class="section-title">From line-up to stats</h2>
-<p class="section-lead">Everything a coach needs around a match, in one place. The pictures are from the demo, which you can try without an account.</p>
-<div class="mdrows"><article class="mdrow mdrow--wide">
-<figure class="mdrow__visual"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-taktikk-verktoy-en-900.webp 900w, /assets/img/md/pc-taktikk-verktoy-en-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-taktikk-verktoy-en-1600.jpg" width="1600" height="1000" alt="The tactics board in Matchday on a computer: tools for players, lines, text and formations on the left, the pitch with runs and passes drawn in, and a selected player with colour and size" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Build the tactics on a computer</h3><p>The tactics board on the web gives you the whole pitch and every tool: pick a formation, drag players into place, draw runs, passes and shots, write on the board, and build the attack, the defence and set pieces step by step. When the plan is ready, share the line-up and the match plan with the players by link or straight in the app.</p></div>
-</article><article class="mdrow mdrow--flip mdrow--narrow">
-<figure class="mdrow__visual"><div class="mdphone mdphone--tablet"><picture><source type="image/webp" srcset="/assets/img/md/tab-laguttak-bytter-en-600.webp 600w, /assets/img/md/tab-laguttak-bytter-en-1000.webp 1000w" sizes="380px"><img src="/assets/img/md/tab-laguttak-bytter-en-1000.jpg" width="1000" height="1439" alt="The line-up in Matchday on a tablet: the pitch with the players, and the coach dragging substitute number 14 on up front" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Line-up and substitutions</h3><p>Drag players onto the pitch and onto the bench. Make a separate line-up for the second half, and see each player's playing time before the match.</p></div>
-</article><article class="mdrow mdrow--narrow">
-<figure class="mdrow__visual"><div class="mdphone"><picture><source type="image/webp" srcset="/assets/img/md/mob-steg-for-steg-en-400.webp 400w, /assets/img/md/mob-steg-for-steg-en-700.webp 700w" sizes="300px"><img src="/assets/img/md/mob-steg-for-steg-en-700.jpg" width="700" height="1515" alt="The attack in the Matchday app, step 3 of 5: «Into the half-space» with a pass and a run drawn in, and the play button below" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Step by step on the phone</h3><p>The plan comes along on the phone. Press play and the attack or the defence runs step by step, so everyone sees how the idea fits together.</p></div>
-</article><article class="mdrow mdrow--flip">
-<figure class="mdrow__visual"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-cornere-900.webp 900w, /assets/img/md/pc-cornere-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-cornere-1600.jpg" width="1600" height="1000" alt="Attacking corners in Matchday on a computer: the players around the box and the ball at the near post" loading="lazy"></picture></div></figure>
-<div class="mdrow__text"><h3>Set pieces</h3><p>Attacking and defending corners with who stands where. Add short instructions to each page so everyone knows their job.</p></div>
-</article><article class="mdrow">
-<figure class="mdrow__visual"><div class="mdcombo"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-pdf-en-900.webp 900w, /assets/img/md/pc-pdf-en-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-pdf-en-1600.jpg" width="1600" height="1000" alt="The PDF from Matchday with instructions, key messages and the starting line-up, and the line-up with substitutes as players see it in the app" loading="lazy"></picture></div><div class="mdphone mdphone--float"><picture><source type="image/webp" srcset="/assets/img/md/mob-oppstilling-innbyttere-en-400.webp 400w, /assets/img/md/mob-oppstilling-innbyttere-en-700.webp 700w" sizes="300px"><img src="/assets/img/md/mob-oppstilling-innbyttere-en-700.jpg" width="700" height="1515" alt="" loading="lazy"></picture></div></div></figure>
-<div class="mdrow__text"><h3>Share with the players</h3><p>Download a clean PDF with the line-up, instructions and key messages, or send the line-up and the match plan as a link. It opens straight in the browser or in the app, and players need no account.</p></div>
-</article><article class="mdrow mdrow--flip">
-<figure class="mdrow__visual"><div class="mdcombo"><div class="mdbrowser"><div class="mdbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span>matchday.sideline.no</span></div><picture><source type="image/webp" srcset="/assets/img/md/pc-statistikk-900.webp 900w, /assets/img/md/pc-statistikk-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw"><img src="/assets/img/md/pc-statistikk-1600.jpg" width="1600" height="1000" alt="Stats in Matchday on a computer and a phone: matches, results and playing time per player for the season" loading="lazy"></picture></div><div class="mdphone mdphone--float"><picture><source type="image/webp" srcset="/assets/img/md/mob-statistikk-400.webp 400w, /assets/img/md/mob-statistikk-700.webp 700w" sizes="300px"><img src="/assets/img/md/mob-statistikk-700.jpg" width="700" height="1515" alt="" loading="lazy"></picture></div></div></figure>
-<div class="mdrow__text"><h3>After the match</h3><p>Enter the result and a comment. The stats show matches, goals and playing time per player through the season, so you can see that everyone plays.</p></div>
-</article></div>
-</section>
-<ul class="mdfacts"><li><h3>Made for youth football</h3><p>A player is a first name, a shirt number and positions. No date of birth, phone or email.</p></li><li><h3>The whole coaching team</h3><p>Invite the other coaches and work in the same plan, each on your own phone or computer.</p></li><li><h3>Nine languages</h3><p>Norwegian, Swedish, Danish, English, German, Dutch, French, Spanish and Portuguese.</p></li></ul>
-<section class="mdbuy" aria-label="Price">
-<div class="mdprice">
-<h2 class="mdprice__title">Price</h2>
-<p class="mdprice__big">NOK 99 <span>a year per coach</span></p>
-<p>Free for 30 days from when you create your account. Pay by card or Vipps, and cancel any time.</p>
-<a class="btn btn--primary" href="https://matchday.sideline.no">Try Matchday for free</a>
-</div>
-<div id="apper" class="mdapps">
-<h2 class="mdprice__title">The apps are coming soon</h2>
-<p>Matchday is coming to the App Store and Google Play. Until then, use Matchday in the browser on computer, tablet and phone, with the same account.</p>
-<p class="mdapps__badges"><span class="mdapps__badge"><img src="/assets/badges/app-store-en.svg" width="150" height="50" alt="App Store: coming soon"></span><span class="mdapps__badge mdapps__badge--gp"><img src="/assets/badges/google-play-en.png" width="168" height="65" alt="Google Play: coming soon"></span><span class="mdapps__soon">Coming soon</span></p>
-</div>
-</section>
-<section class="mdfaq" aria-labelledby="faq-title">
-<h2 id="faq-title" class="section-title">Questions and answers</h2>
-<details><summary>Do the players need an account?</summary><p>No. Only coaches have accounts. Players get the plan as a link or a PDF.</p></details><details><summary>Can several coaches work in the same plan?</summary><p>Yes. Invite the other coaches to the team and you all see and edit the same plan.</p></details><details><summary>What happens when the trial ends?</summary><p>You need a subscription to carry on. Without one you can still export everything, sign out and delete your account. Nothing is deleted because the trial ended.</p></details><details><summary>Where are the plans kept?</summary><p>In your account, so you have them on all your devices. Players are only first names, numbers and positions.</p></details>
+<h1 id="md-title" class="mdhero__title">Sideline Matchday</h1>
+<p class="mdhero__lead">Matchday is the app where a football coach plans matches and training sessions and publishes them to the players. Players and parents follow the team for free with the team code. Everything about Matchday, the price and guides for coaches is on matchday.sideline.no.</p>
+<p class="mdhero__actions"><a class="btn btn--primary btn--lg" href="https://matchday.sideline.no/en/">Go to matchday.sideline.no</a></p>
+<p class="mdhero__note">30 days free for coaches, then NOK 99 a year.</p>
+<h2 class="mdprice__title">Get the app</h2>
+<p class="mdapps__badges"><a class="mdapps__badge" href="https://apps.apple.com/app/id6840438183"><img src="/assets/badges/app-store-en.svg" width="150" height="50" alt="Download on the App Store"></a><a class="mdapps__badge mdapps__badge--gp" href="https://play.google.com/store/apps/details?id=no.sideline.matchday"><img src="/assets/badges/google-play-en.png" width="168" height="65" alt="Get it on Google Play"></a></p>
 <p class="mdfaq__mail">Questions? Write to <!--email_off--><a href="mailto:support@sideline.no">support@sideline.no</a><!--/email_off-->.</p>
-</section>
-<section class="finalcta" aria-labelledby="final-title">
-<h2 id="final-title">Ready for the next match?</h2>
-<p>Try the demo or create an account. 30 days free.</p>
-<a class="btn btn--primary btn--lg" href="https://matchday.sideline.no">Try Matchday for free</a>
-</section>
 </div>
+</section>
 </main>
 <footer class="sitefoot">
 <div class="sitefoot__grid">
