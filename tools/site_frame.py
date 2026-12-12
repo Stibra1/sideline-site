@@ -8,6 +8,9 @@ from __future__ import annotations
 SPONS = "https://spons.sideline.no"
 MATCHDAY = "https://matchday.sideline.no"
 MATCHDAY_PAGE = {"nb": "/matchday/", "en": "/en/matchday/"}  # the info page (tools/make_matchday.py)
+# English pages live under /en/ (Dec 2026); /support/en/ and /privacy/en/ redirect there, the stores link to them.
+SUPPORT_PAGE = {"nb": "/support/", "en": "/en/support/"}
+PRIVACY_PAGE = {"nb": "/privacy/", "en": "/en/privacy/"}
 YEAR = 2026
 COMPANY = "Braastad Software &amp; App Utvikling"
 ORG_NO = "938 698 503"
@@ -73,7 +76,7 @@ def nav_items(lang: str) -> list[tuple[str, str]]:
         (MATCHDAY_PAGE[lang], "Matchday"),
         (f"{t['home']}#apper", t["nav_apps"]),
         (f"{t['home']}#om", t["nav_about"]),
-        ("/support/" if lang == "nb" else "/support/en/", t["nav_support"]),
+        (SUPPORT_PAGE[lang], t["nav_support"]),
     ]
 
 
@@ -117,10 +120,11 @@ def footer(lang: str, here: str, there: str) -> str:
     spons = [(t["spons_how"], t["how"]), (t["spons_price"], t["pricing"]), (t["spons_join"], t["have_code"])]
     if t["spons_vipps"]:
         spons.append((t["spons_vipps"], t["vipps"]))
-    apps = [(MATCHDAY_PAGE[lang], "Sideline Matchday")] + [(app_store(a, lang), f"Sideline: {a.capitalize()}") for a in ("insights", "football", "handball", "basketball", "playbook")]
-    support = "/support/" if lang == "nb" else "/support/en/"
-    privacy = "/privacy/" if lang == "nb" else "/privacy/en/"
+    apps = [(MATCHDAY_PAGE[lang], "Sideline Matchday")] + [(app_page(a, lang), APP_NAMES[a]) for a in ("insights", "football", "handball", "basketball", "playbook")]
+    support, privacy = SUPPORT_PAGE[lang], PRIVACY_PAGE[lang]
     company = [(support, t["support"]), (privacy, t["privacy"]), ("mailto:support@sideline.no", t["contact"])]
+    if lang == "nb":  # the guides are in Norwegian only (tools/make_guides.py)
+        company.insert(0, ("/guider/", "Guider for trenere"))
 
     def col(title, links, extra=""):
         lis = "".join(f'<li><a href="{h}">{label}</a></li>' for h, label in links)
@@ -143,6 +147,77 @@ def footer(lang: str, here: str, there: str) -> str:
 
 FONT_PRELOAD = ('<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                 '<link rel="preload" href="/assets/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
+
+
+APP_PAGES = ("football", "handball", "insights", "basketball", "playbook")  # tools/make_apps.py
+APP_NAMES = {"football": "Sideline: Football", "handball": "Sideline: Handball", "insights": "Sideline: Insights",
+             "basketball": "Sideline: Basketball", "playbook": "Sideline: Playbook"}
+
+
+def app_page(app: str, lang: str) -> str:
+    return f"/{app}/" if lang == "nb" else f"/en/{app}/"
+
+
+def page_head(lang: str, path_nb: str, path_en: str | None, title: str, desc: str, schema: list | None = None,
+              og_image: str | None = None) -> str:
+    """The <head> of a page under the site frame: canonical, hreflang, Open Graph, fonts, site.css and
+    optional JSON-LD (a list of schema.org objects, joined into one @graph)."""
+    import json
+    here = path_nb if lang == "nb" else path_en
+    url = f"https://sideline.no{here}"
+    # A page in one language only (path_en None: the Norwegian guides) has no alternates.
+    alternates = "" if not path_en else (
+        f'<link rel="alternate" hreflang="nb" href="https://sideline.no{path_nb}">\n'
+        f'<link rel="alternate" hreflang="en" href="https://sideline.no{path_en}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="https://sideline.no{path_nb}">')
+    og = og_image or ("https://sideline.no/assets/og/sideline-og.jpg" if lang == "nb" else "https://sideline.no/assets/og/sideline-og-en.jpg")
+    ld = ""
+    if schema:
+        graph = json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False, indent=1)
+        ld = f'\n<script type="application/ld+json">\n{graph}\n</script>'
+    return modern_head(f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="{url}">
+{alternates}
+<meta property="og:site_name" content="Sideline">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{FONT_PRELOAD}
+<link rel="stylesheet" href="/assets/site.css">{ld}
+</head>""")
+
+
+def faq_schema(pairs: list[tuple[str, str]]) -> dict:
+    """FAQPage from (question, answer) pairs; tags are stripped from the answers."""
+    import re
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+        for q, a in pairs]}
+
+
+def protect_mail(html: str) -> str:
+    """Wrap every mailto link in Cloudflare's email_off comments. With Email Obfuscation on, Cloudflare
+    otherwise rewrites them into /cdn-cgi/l/email-protection links, which crawlers see as 404s."""
+    import re
+    html = re.sub(r'(?<!<!--email_off-->)(<a [^>]*href="mailto:[^"]*"[^>]*>.*?</a>)', r'<!--email_off-->\1<!--/email_off-->', html)
+    # The address in JSON-LD too (Organization email).
+    return re.sub(r'(?<!<!--email_off-->)(<script type="application/ld\+json">(?:(?!</script>).)*@sideline\.no(?:(?!</script>).)*</script>)',
+                  r'<!--email_off-->\1<!--/email_off-->', html, flags=re.S)
 
 
 def modern_head(html_head: str) -> str:

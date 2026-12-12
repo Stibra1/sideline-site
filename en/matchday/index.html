@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sideline Matchday – match tactics for the football coach</title>
-<meta name="description" content="Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack, defence, set pieces and stats. 30 days free, then NOK 99 a year per coach.">
+<meta name="description" content="Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.">
 <meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sideline.no/matchday/">
 <meta property="og:site_name" content="Sideline">
 <meta property="og:title" content="Sideline Matchday – match tactics for the football coach">
-<meta property="og:description" content="Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack, defence, set pieces and stats. 30 days free, then NOK 99 a year per coach.">
+<meta property="og:description" content="Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.">
 <meta property="og:url" content="https://sideline.no/en/matchday/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sideline.no/assets/og/sideline-og-en.jpg">
@@ -26,12 +26,76 @@
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://sideline.no/en/matchday/#app",
+   "name": "Sideline Matchday",
+   "url": "https://matchday.sideline.no",
+   "description": "Build match tactics and share them with players by app, link or PDF: line-up, substitutions, attack and defence. 30 days free, then NOK 99 a year.",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Web, iOS, Android",
+   "inLanguage": "en",
+   "image": "https://sideline.no/assets/img/md/pc-taktikk-verktoy-en-1600.jpg",
+   "offers": {
+    "@type": "Offer",
+    "price": "99",
+    "priceCurrency": "NOK",
+    "description": "Free for 30 days from when you create your account. Pay by card or Vipps, and cancel any time."
+   },
+   "publisher": {
+    "@id": "https://sideline.no/#organization"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do the players need an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Only coaches have accounts. Players get the plan as a link or a PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can several coaches work in the same plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Invite the other coaches to the team and you all see and edit the same plan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when the trial ends?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You need a subscription to carry on. Without one you can still export everything, sign out and delete your account. Nothing is deleted because the trial ended."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where are the plans kept?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In your account, so you have them on all your devices. Players are only first names, numbers and positions."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="site">
 <a class="skiplink" href="#innhold">Skip to content</a>
 <header class="sitebar"><div class="sitebar__inner">
 <a class="mark" href="/en/"><span class="mark__sideline">Sideline</span></a>
-<nav class="sitebar__nav" aria-label="Main menu"><ul><li><a href="https://spons.sideline.no/en">Spons</a></li><li><a href="/en/matchday/">Matchday</a></li><li><a href="/en/#apper">Apps</a></li><li><a href="/en/#om">About us</a></li><li><a href="/support/en/">Support</a></li></ul></nav>
+<nav class="sitebar__nav" aria-label="Main menu"><ul><li><a href="https://spons.sideline.no/en">Spons</a></li><li><a href="/en/matchday/">Matchday</a></li><li><a href="/en/#apper">Apps</a></li><li><a href="/en/#om">About us</a></li><li><a href="/en/support/">Support</a></li></ul></nav>
 <div class="sitebar__end">
 <a class="sitebar__text" href="https://spons.sideline.no/en/join-a-team">Got a team code?</a>
 <a class="sitebar__text" href="https://spons.sideline.no/login">Sign in</a>
@@ -42,7 +106,7 @@
 <div class="sitemenu" id="sitemenu-wrap" hidden>
 <div class="sitemenu__panel" id="sitemenu" role="dialog" aria-modal="true" aria-label="Menu">
 <div class="sitemenu__head"><a class="mark" href="/en/"><span class="mark__sideline">Sideline</span></a><button type="button" class="sitebar__menu" aria-label="Close menu" data-menu-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<nav aria-label="Main menu"><ul class="sitemenu__list"><li><a href="https://spons.sideline.no/en">Spons</a></li><li><a href="/en/matchday/">Matchday</a></li><li><a href="/en/#apper">Apps</a></li><li><a href="/en/#om">About us</a></li><li><a href="/support/en/">Support</a></li><li><a href="https://spons.sideline.no/en/join-a-team">Got a team code?</a></li><li><a href="https://spons.sideline.no/login">Sign in</a></li></ul></nav>
+<nav aria-label="Main menu"><ul class="sitemenu__list"><li><a href="https://spons.sideline.no/en">Spons</a></li><li><a href="/en/matchday/">Matchday</a></li><li><a href="/en/#apper">Apps</a></li><li><a href="/en/#om">About us</a></li><li><a href="/en/support/">Support</a></li><li><a href="https://spons.sideline.no/en/join-a-team">Got a team code?</a></li><li><a href="https://spons.sideline.no/login">Sign in</a></li></ul></nav>
 <a class="btn btn--primary btn--block" href="https://spons.sideline.no/new">Try Spons for free</a>
 <div class="sitemenu__lang"><nav class="langs" aria-label="Language"><a href="/matchday/" hreflang="nb" lang="nb">Norsk</a><span>English</span></nav></div>
 </div>
@@ -99,7 +163,7 @@
 <section class="mdfaq" aria-labelledby="faq-title">
 <h2 id="faq-title" class="section-title">Questions and answers</h2>
 <details><summary>Do the players need an account?</summary><p>No. Only coaches have accounts. Players get the plan as a link or a PDF.</p></details><details><summary>Can several coaches work in the same plan?</summary><p>Yes. Invite the other coaches to the team and you all see and edit the same plan.</p></details><details><summary>What happens when the trial ends?</summary><p>You need a subscription to carry on. Without one you can still export everything, sign out and delete your account. Nothing is deleted because the trial ended.</p></details><details><summary>Where are the plans kept?</summary><p>In your account, so you have them on all your devices. Players are only first names, numbers and positions.</p></details>
-<p class="mdfaq__mail">Questions? Write to <a href="mailto:support@sideline.no">support@sideline.no</a>.</p>
+<p class="mdfaq__mail">Questions? Write to <!--email_off--><a href="mailto:support@sideline.no">support@sideline.no</a><!--/email_off-->.</p>
 </section>
 <section class="finalcta" aria-labelledby="final-title">
 <h2 id="final-title">Ready for the next match?</h2>
@@ -112,12 +176,12 @@
 <div class="sitefoot__grid">
 <div class="sitefoot__brand"><a class="mark" href="/en/"><span class="mark__sideline">Sideline</span></a><p>Apps for coaches, team managers and parents. From the bench to the team kitty.</p></div>
 <nav class="sitefoot__col" aria-label="Sideline Spons"><h2 class="sitefoot__title">Sideline Spons</h2><ul><li><a href="https://spons.sideline.no/en/how-it-works">How it works</a></li><li><a href="https://spons.sideline.no/en/pricing">Pricing</a></li><li><a href="https://spons.sideline.no/en/join-a-team">Got a team code?</a></li></ul></nav>
-<nav class="sitefoot__col" aria-label="Apps"><h2 class="sitefoot__title">Apps</h2><ul><li><a href="/en/matchday/">Sideline Matchday</a></li><li><a href="https://apps.apple.com/gb/app/id6818266063">Sideline: Insights</a></li><li><a href="https://apps.apple.com/gb/app/id6816678735">Sideline: Football</a></li><li><a href="https://apps.apple.com/gb/app/id6817756823">Sideline: Handball</a></li><li><a href="https://apps.apple.com/gb/app/id6819058783">Sideline: Basketball</a></li><li><a href="https://apps.apple.com/gb/app/id6820581905">Sideline: Playbook</a></li></ul></nav>
-<nav class="sitefoot__col" aria-label="Sideline"><h2 class="sitefoot__title">Sideline</h2><ul><li><a href="/support/en/">Support</a></li><li><a href="/privacy/en/">Privacy</a></li><li><a href="mailto:support@sideline.no">Contact</a></li></ul></nav>
+<nav class="sitefoot__col" aria-label="Apps"><h2 class="sitefoot__title">Apps</h2><ul><li><a href="/en/matchday/">Sideline Matchday</a></li><li><a href="/en/insights/">Sideline: Insights</a></li><li><a href="/en/football/">Sideline: Football</a></li><li><a href="/en/handball/">Sideline: Handball</a></li><li><a href="/en/basketball/">Sideline: Basketball</a></li><li><a href="/en/playbook/">Sideline: Playbook</a></li></ul></nav>
+<nav class="sitefoot__col" aria-label="Sideline"><h2 class="sitefoot__title">Sideline</h2><ul><li><a href="/en/support/">Support</a></li><li><a href="/en/privacy/">Privacy</a></li><li><!--email_off--><a href="mailto:support@sideline.no">Contact</a><!--/email_off--></li></ul></nav>
 </div>
 <div class="sitefoot__bottom">
 <nav class="langs" aria-label="Language"><a href="/matchday/" hreflang="nb" lang="nb">Norsk</a><span>English</span></nav>
-<p>© 2026 Braastad Software &amp; App Utvikling · Org. no. 938 698 503 · Brokvollveien 12, 3032 Drammen · <a href="mailto:support@sideline.no">support@sideline.no</a></p>
+<p>© 2026 Braastad Software &amp; App Utvikling · Org. no. 938 698 503 · Brokvollveien 12, 3032 Drammen · <!--email_off--><a href="mailto:support@sideline.no">support@sideline.no</a><!--/email_off--></p>
 </div>
 </footer>
 <script src="/assets/site.js" defer></script>

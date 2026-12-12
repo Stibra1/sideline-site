@@ -32,3 +32,19 @@
     else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
 })();
+
+/* The front page's Spons film (3 MB): nothing is loaded until it is on screen; then it plays muted,
+   and pauses when scrolled away. Not with reduced motion or Save-Data: then the visitor presses play. */
+(function () {
+  var v = document.querySelector("video[data-autoplay-visible]");
+  if (!v || !("IntersectionObserver" in window)) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (reduce || save) return;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.5 }).observe(v);
+})();
