@@ -299,6 +299,8 @@ body.site main.wrap h1, body.site main.wrap h2, body.site main.wrap h3 { color: 
 .mdprice p:not(.mdprice__big), .mdapps p { color: var(--color-text-body); margin: 0 0 18px; }
 .mdapps__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 !important; }
 .mdapps__badge img { display: block; height: 40px !important; width: auto !important; opacity: .55; }
+a.mdapps__badge img { opacity: 1; } /* the apps are out (12 Dec 2026): a linked badge is a full badge */
+.mdhero__text .mdprice__title { margin-top: 24px; }
 .mdapps__badge--gp img { height: 50px !important; margin: -5px -4px; }
 .mdapps__soon { font-size: 13px; font-weight: 700; color: var(--color-muted); }
 @media (min-width: 760px) { .mdbuy { grid-template-columns: 1fr 1fr; } }
